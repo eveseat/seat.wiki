@@ -15,6 +15,7 @@ Packages are installed using the `yum` package manager as the `root` user.
  6. [SeAT - Download](#seat-download)
  7. [SeAT - Permissions](#seat-permissions)
  8. [SELinux](#selinux)
+ 9. [SeAT - Setup](#seat-setup)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -273,3 +274,30 @@ Next, we have to ensure that the files and folders in `/var/www/seat` is correct
 restorecon -Rv /var/www/seat
 ```
 Thats it. Pretty painless eh? :)
+
+### seat setup
+**NOTE** The installer will automate this jazz, so this commands for now.
+
+```
+Edit /var/www/seat/.env
+DB_HOST=localhost
+DB_DATABASE=seat
+DB_USERNAME=seat
+DB_PASSWORD=s_p3rs3c3r3tp455w0rd
+
+CACHE_DRIVER=redis
+SESSION_DRIVER=file
+QUEUE_DRIVER=redis
+```
+```
+php artisan vendor:publish --force
+```
+```
+php artisan migrate
+```
+```
+php artisan db:seed
+```
+```
+php artisan seat:admin:reset
+```
