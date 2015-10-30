@@ -4,9 +4,11 @@ This guide attempts to explain how to install SeAT onto a **CentOS 6.x** Server.
 ### getting started
 We are going to assume you have root access to a fresh CentOS 6.x Server. Typically access is gained via SSH. All of the below commands are to be entered in the SSH terminal session for the installation & configuration of SeAT. If the server you want to install SeAT on is being used for other things too (such as hosting MySQL databases and or websites), then please keep that in mind while following this guide.
 
+Packages are installed using the `yum` package manager as the `root` user.
+
 ### table of contents
- * [Repositories](#repositories)
- * [Dependencies](#dependencies)
+ 1. [Repositories](#repositories)
+ 2. [Database](#database)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -23,5 +25,41 @@ EPEL=epel-release-latest-6.noarch.rpm && curl -O https://dl.fedoraproject.org/pu
 REMI=remi-release-6.rpm && curl -O http://rpms.remirepo.net/enterprise/$REMI && yum localinstall -y $REMI && rm -f $REMI
 ```
 
-### dependencies
-The very first thing we need to sort is the OS level dependencies for SeAT. Packages are installed using the `yum` package manager. So, as the `root` user, issue the following command:
+### database
+SeAT relies **heavily** on a database to function. Everything it learns is stored here, along with things such as user accounts for your users etc. It comes without saying that database security is a very important aspect too. So, ensure that you choose very strong passwords for your installation where required.
+
+Lets install the database server first:
+```
+yum install mysql mysql-server -y
+```
+You should see output similar to the following:
+```
+[root@seat ~]# yum install mysql mysql-server -y
+Loaded plugins: fastestmirror
+Setting up Install Process
+Loading mirror speeds from cached hostfile
+ * base: mirror.nonstop.co.il
+
+[...]
+
+Resolving Dependencies
+--> Running transaction check
+---> Package mysql.x86_64 0:5.1.73-5.el6_6 will be installed
+--> Processing Dependency: mysql-libs = 5.1.73-5.el6_6 for package: mysql-5.1.73-5.el6_6.x86_64
+--> Processing Dependency: perl(Sys::Hostname) for package: mysql-5.1.73-5.el6_6.x86_64
+--> Processing Dependency: perl(IPC::Open3) for package: mysql-5.1.73-5.el6_6.x86_64
+--> Processing Dependency: perl(Getopt::Long) for package: mysql-5.1.73-5.el6_6.x86_64
+--> Processing Dependency: perl(File::Temp) for package: mysql-5.1.73-5.el6_6.x86_64
+--> Processing Dependency: perl(Fcntl) for package: mysql-5.1.73-5.el6_6.x86_64
+
+[...]
+
+Dependency Installed:
+  perl.x86_64 4:5.10.1-141.el6                perl-DBD-MySQL.x86_64 0:4.013-3.el6        perl-DBI.x86_64 0:1.609-4.el6          perl-Module-Pluggable.x86_64 1:3.90-141.el6
+  perl-Pod-Escapes.x86_64 1:1.04-141.el6      perl-Pod-Simple.x86_64 1:3.13-141.el6      perl-libs.x86_64 4:5.10.1-141.el6      perl-version.x86_64 3:0.77-141.el6
+
+Dependency Updated:
+  mysql-libs.x86_64 0:5.1.73-5.el6_6
+
+Complete!
+```
