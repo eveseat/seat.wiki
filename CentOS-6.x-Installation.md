@@ -174,7 +174,7 @@ SeAT is written in PHP, and therefore we need to install the PHP interpreter. We
 
 So, install the required packages with:
 ```
-yum install -y httpd php php-mysql php-cli php-mcrypt php-process php-mbstring php-intl
+yum install -y httpd php php-mysql php-cli php-mcrypt php-process php-mbstring php-intl php-dom
 ```
 You may be asked if you want to accept some GPG keys for package verification here. Just say [Y]. Successful installation should end with something like the below:
 ```
@@ -235,7 +235,7 @@ Finally, we get to install SeAT itself. The first thing we need to do is to deci
 cd /var/www
 ```
 Next, we will download SeAT using `composer` and save it to the `seat` directory.  
-**NOTE** This can take some time, Composer does a ton of magic here :+1:
+**NOTE** This can take some time, Composer does a ton of magic here :+1: (like recursively resolving all dependencies :O)
 ```
 composer create-project eveseat/seat seat -s dev
 ```
