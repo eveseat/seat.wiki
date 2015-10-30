@@ -13,6 +13,7 @@ Packages are installed using the `yum` package manager as the `root` user.
  4. [Redis](#redis)
  5. [Composer and Git](#composer-and-git)
  6. [SeAT - Download](#seat-download)
+ 7. [SeAT - Permissions](#seat-permissions)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -245,3 +246,16 @@ Do you want to remove the existing VCS (.git, .svn..) history? [Y,n]? y
 > php artisan key:generate
 Application key [mkzxy4ubHOPVQ05LwyFK2ii0vPxvVMMj] set successfully.
 ```
+
+### seat permissions
+SeAT writes logfiles/cachefiles and other temporary data to the `seat/storage/` directory. That together with the fact that the web content will be hosted by apache means that we need to configure the files permissions to allow SeAT do do its thing.
+
+First, lets ensure that `apache` owns everything in /var/www/seat which is the folder we just downloaded SeAT to:
+```
+chown -R apache:apache /var/www/seat
+```
+Next, we will allow Apache to write to the `seat/storage/` directory so that it may manipulate the files in there as needed:
+```
+chmod -R guo+w /var/www/seat/storage/
+```
+SeAT is now downloaded and almost ready for use!
