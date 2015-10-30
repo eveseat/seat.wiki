@@ -4,4 +4,4 @@
 
 ## SeAT Updater Backend
 * [[Job Queue Flow|Job-Queue-Flow]]
-* [[Development Guide]]
+* [[Development Guide|Development-Guide]]
