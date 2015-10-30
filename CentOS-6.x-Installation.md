@@ -11,7 +11,8 @@ Packages are installed using the `yum` package manager as the `root` user.
  2. [Database](#database)
  3. [PHP & Apache](#php--apache)
  4. [Redis](#redis)
- 5. [Composer](#composer)
+ 5. [Composer and Git](#composer-and-git)
+ 6. [SeAT - Download](#seat-download)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -208,7 +209,7 @@ Next, start it and configure it to autostart next time the server boots up:
 chkconfig redis on
 ```
 
-### composer
+### composer and git
 SeAT makes use of the de-facto PHP dependency manager called [Composer](https://getcomposer.org/). Composer is required to both install and update SeAT at a later stage. It is for this reason that it is recommended that you install composer globally on your server so that you can access it by simply typing `composer`. Lets set that up by downloading Composer and saving it to `/usr/local/bin`:
 ```
 curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer && hash -r
@@ -222,4 +223,18 @@ Downloading...
 
 Composer successfully installed to: /usr/local/bin/composer
 Use it: php /usr/local/bin/composer
+```
+As all of the source code is hosted on Github which is a Git based source control system, we need to install `git` itself. Do this with:
+```
+yum install git -y
+```
+
+### seat download
+Finally, we get to install SeAT itself. The first thing we need to do is to decide where to save SeAT itself. This directory should have enough space for the cached XML files to live on, as well as a few log files should you need to debug problems. The recommended location is `/var/www/seat/`. To save SeAT in this directory, first change to it:
+```
+cd /var/www
+```
+Next, we will download SeAT using `composer` and save it to the `seat` directory (**NOTE** This can take some time, Composer does plenty of magic here :+1:)
+```
+composer create-project eveseat/seat seat -s dev
 ```
