@@ -3,5 +3,5 @@
 * [[CentOS 6.x Install]]
 
 ## SeAT Updater Backend
-* [[Job Queue Flow]]
+* [[Job Queue Flow|Job-Queue-Flow]]
 * [[Development Guide]]
