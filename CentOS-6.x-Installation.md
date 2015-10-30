@@ -234,7 +234,8 @@ Finally, we get to install SeAT itself. The first thing we need to do is to deci
 ```
 cd /var/www
 ```
-Next, we will download SeAT using `composer` and save it to the `seat` directory (**NOTE** This can take some time, Composer does plenty of magic here :+1:)
+Next, we will download SeAT using `composer` and save it to the `seat` directory.  
+**NOTE** This can take some time, Composer does a ton of magic here :+1:
 ```
 composer create-project eveseat/seat seat -s dev
 ```
