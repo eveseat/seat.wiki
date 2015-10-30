@@ -1,6 +1,4 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
-## Quick install
-
 To get up and running for development purposes, follow the next few quick steps:
 
 - Get composer if don't already have it: `curl -sS https://getcomposer.org/installer | php`  
