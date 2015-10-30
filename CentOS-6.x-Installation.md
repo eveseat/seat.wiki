@@ -14,6 +14,7 @@ Packages are installed using the `yum` package manager as the `root` user.
  5. [Composer and Git](#composer-and-git)
  6. [SeAT - Download](#seat-download)
  7. [SeAT - Permissions](#seat-permissions)
+ 8. [SELinux](#selinux)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -259,3 +260,16 @@ Next, we will allow Apache to write to the `seat/storage/` directory so that it 
 chmod -R guo+w /var/www/seat/storage/
 ```
 SeAT is now downloaded and almost ready for use!
+
+### selinux
+Many people hate SELinux, primarily due to a misunderstanding of what it does and how it works. SeAT can run perfectly fine with SELinux enabled, and I actually encourage you to leave it enabled. There is however one small settings change required to make everything work as expected.
+
+First, we have to allow apache to make network connections. This is so that we may connect to the EVEAPI, as well as the MySQL database and Redis. Configure this with:
+```
+setsebool -P httpd_can_network_connect 1
+```
+Next, we have to ensure that the files and folders in `/var/www/seat` is correctly labelled in order to prevent SELinux from blocking perfectly normal behaviour. Check this with:
+```
+restorecon -Rv /var/www/seat
+```
+Thats it. Pretty painless eh? :)
