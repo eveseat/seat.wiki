@@ -9,7 +9,7 @@ Packages are installed using the `yum` package manager as the `root` user.
 ### table of contents
  1. [Repositories](#repositories)
  2. [Database](#database)
- 3. [PHP & Apache(#php--apache)
+ 3. [PHP & Apache](#php--apache)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
