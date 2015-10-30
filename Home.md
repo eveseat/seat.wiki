@@ -1,2 +1,2 @@
-![SeAT](http://i.imgur.com/i4U8UKo.png)
+![SeAT](http://i.imgur.com/aPPOxSK.png)
 Welcome to the seat wiki!
