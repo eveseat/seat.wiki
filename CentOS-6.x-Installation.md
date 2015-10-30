@@ -239,3 +239,9 @@ Next, we will download SeAT using `composer` and save it to the `seat` directory
 ```
 composer create-project eveseat/seat seat -s dev
 ```
+Successful installation should end with something like:
+```
+Do you want to remove the existing VCS (.git, .svn..) history? [Y,n]? y
+> php artisan key:generate
+Application key [mkzxy4ubHOPVQ05LwyFK2ii0vPxvVMMj] set successfully.
+```
