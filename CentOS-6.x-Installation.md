@@ -9,6 +9,7 @@ Packages are installed using the `yum` package manager as the `root` user.
 ### table of contents
  1. [Repositories](#repositories)
  2. [Database](#database)
+ 3. [PHP & Apache(#php & apache)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -63,3 +64,98 @@ Dependency Updated:
 
 Complete!
 ```
+
+With the database server installed, lets start it and configure it to automatically start up the next time out server boots up:
+
+```
+/etc/init.d/mysqld start
+```
+```
+chkconfig mysqld on
+```
+
+Next, we are going to secure the database server by removing anonymous access and setting a `root` password.  
+
+***
+**NOTE** The database `root` password should not be confused with the operating systems `root` passwords. They are both completely different. They should also not be the same password.
+***
+
+To secure the database, run:
+
+```
+mysql_secure_installation
+```
+
+This will ask you a series of questions, below is how these should be answered:
+
+```
+[...]
+
+Enter current password for root (enter for none):  BY DEFAULT IT IS NONE, PRESS ENTER
+OK, successfully used password, moving on...
+
+[...]
+
+Set root password? [Y/n] y
+New password:             SET A STRONG PASSWORD HERE
+Re-enter new password:    SET A STRONG PASSWORD HERE
+Password updated successfully!
+Reloading privilege tables..
+ ... Success!
+
+[...]
+
+Remove anonymous users? [Y/n] y
+ ... Success!
+
+[...]
+
+Disallow root login remotely? [Y/n] y
+ ... Success!
+
+[...]
+
+Remove test database and access to it? [Y/n] y
+
+[...]
+
+Reload privilege tables now? [Y/n] y
+ ... Success!
+
+[...]
+```
+That concludes the installation of the database server and securing it. Next, we need to create an actual database for SeAT to use on the server. For that we need to use the MySQL command line client and enter a few commands to create the database and the user that will be accessing it. Let get to it.
+
+Fire up the MySQL client by running:
+```
+mysql -uroot -p
+```
+This will prompt you for a password. Use the password you configured for the `root` account when we ran `mysql_secure_installation`. This will most probably be the last time you need to use this password :) If the password was correct, you should see a prompt similar to the one below:
+```
+[...]
+mysql>
+```
+Lets run the command to create the SeAT database:
+```
+create database seat;
+```
+The output should be similar to the below:
+```
+mysql> create database seat;
+Query OK, 1 row affected (0.00 sec)
+```
+Next, we create the user that SeAT itself will use to connect and use the `seat` database:
+```
+GRANT ALL ON seat.* to seat@localhost IDENTIFIED BY 's_p3rs3c3r3tp455w0rd';
+```
+Of course, you need to replace `s_p3rs3c3r3tp455w0rd` with your own. Successfully running this should present you with output similar to the below:
+```
+mysql> GRANT ALL ON seat.* to seat@localhost IDENTIFIED BY 's_p3rs3c3r3tp455w0rd';
+Query OK, 0 rows affected (0.00 sec)
+```
+In the example above, we have effectively declared that SeAT will be using the database as `seat:s_p3rs3c3r3tp455w0rd@localhost/seat`.
+***
+**NOTE** Remember the password for the `seat` database user as we will need it later to configure SeAT.
+***
+
+### php & apache
