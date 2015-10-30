@@ -1,5 +1,5 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
-This guide attempts to explain how to install SeAT onto a **CentOS 6.x** Server. A small amount of Linux experience is preferred when it comes to this guide, all though it is not entirely mandatory.
+This guide attempts to explain how to install SeAT onto a **CentOS 6.x** Server. A small amount of Linux experience is preferred when it comes to this guide, all though it is not entirely mandatory. This guide assumes you want all of the available SeAT components installed (which is the default).
 
 ### getting started
 We are going to assume you have root access to a fresh CentOS 6.x Server. Typically access is gained via SSH. All of the below commands are to be entered in the SSH terminal session for the installation & configuration of SeAT. If the server you want to install SeAT on is being used for other things too (such as hosting MySQL databases and or websites), then please keep that in mind while following this guide.
@@ -10,6 +10,8 @@ Packages are installed using the `yum` package manager as the `root` user.
  1. [Repositories](#repositories)
  2. [Database](#database)
  3. [PHP & Apache](#php--apache)
+ 4. [Redis](#redis)
+ 5. [Composer](#composer)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -24,6 +26,14 @@ EPEL=epel-release-latest-6.noarch.rpm && curl -O https://dl.fedoraproject.org/pu
 #### remi
 ```
 REMI=remi-release-6.rpm && curl -O http://rpms.remirepo.net/enterprise/$REMI && yum localinstall -y $REMI && rm -f $REMI
+```
+
+Next, we will quickly install `yum-utils` and enable the `remi-php55` repository in order to gain access to PHP 5.5 (You can skip this if you want to manually enable `remi` and `remi-php55`). Do this with:
+```
+yum install yum-utils -y
+```
+```
+yum-config-manager --enable remi,remi-php55
 ```
 
 ### database
@@ -159,3 +169,57 @@ In the example above, we have effectively declared that SeAT will be using the d
 ***
 
 ### php & apache
+SeAT is written in PHP, and therefore we need to install the PHP interpreter. We also need to install a web server that will allow us to server the web front end that comes with SeAT.
+
+So, install the required packages with:
+```
+yum install -y httpd php php-mysql php-cli php-mcrypt php-process php-mbstring php-intl
+```
+You may be asked if you want to accept some GPG keys for package verification here. Just say [Y]. Successful installation should end with something like the below:
+```
+Installed:
+  httpd.x86_64 0:2.2.15-47.el6.centos          php.x86_64 0:5.5.30-1.el6.remi             php-cli.x86_64 0:5.5.30-1.el6.remi          php-intl.x86_64 0:5.5.30-1.el6.remi
+  php-mbstring.x86_64 0:5.5.30-1.el6.remi      php-mcrypt.x86_64 0:5.5.30-1.el6.remi      php-mysqlnd.x86_64 0:5.5.30-1.el6.remi      php-process.x86_64 0:5.5.30-1.el6.remi
+
+Dependency Installed:
+  apr.x86_64 0:1.3.9-5.el6_2                    apr-util.x86_64 0:1.3.9-3.el6_0.1       apr-util-ldap.x86_64 0:1.3.9-3.el6_0.1   httpd-tools.x86_64 0:2.2.15-47.el6.centos
+  libicu-last.x86_64 0:50.1.2-11.el6.remi       libmcrypt.x86_64 0:2.5.8-9.el6          libtool-ltdl.x86_64 0:2.2.6-15.5.el6     libzip-last.x86_64 0:1.0.1-1.el6.remi
+  mailcap.noarch 0:2.1.31-2.el6                 php-common.x86_64 0:5.5.30-1.el6.remi   php-pdo.x86_64 0:5.5.30-1.el6.remi       php-pecl-jsonc.x86_64 0:1.3.9-1.el6.remi.5.5
+  php-pecl-zip.x86_64 0:1.13.1-1.el6.remi.5.5
+```
+Now, we can start apache and configure it automatically start the next time the server boots up:
+```
+/etc/init.d/httpd start
+```
+```
+chkconfig httpd on
+```
+
+### redis
+SeAT makes use of [Redis](http://redis.io/) as a cache and message broker for the Queue backend. Installing it is really easy. Do it with:
+```
+yum install -y redis
+```
+Next, start it and configure it to autostart next time the server boots up:
+```
+/etc/init.d/redis start
+```
+```
+chkconfig redis on
+```
+
+### composer
+SeAT makes use of the de-facto PHP dependency manager called [Composer](https://getcomposer.org/). Composer is required to both install and update SeAT at a later stage. It is for this reason that it is recommended that you install composer globally on your server so that you can access it by simply typing `composer`. Lets set that up by downloading Composer and saving it to `/usr/local/bin`:
+```
+curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+```
+Successful installation should output something like:
+```
+[root@seat ~]# curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+#!/usr/bin/env php
+All settings correct for using Composer
+Downloading...
+
+Composer successfully installed to: /usr/local/bin/composer
+Use it: php /usr/local/bin/composer
+```
