@@ -276,7 +276,7 @@ restorecon -Rv /var/www/seat
 Thats it. Pretty painless eh? :)
 
 ### seat setup
-**NOTE** The installer will automate this jazz, so this commands for now.
+**NOTE** The installer will automate this jazz, so just the commands for now.
 
 ```
 Edit /var/www/seat/.env
