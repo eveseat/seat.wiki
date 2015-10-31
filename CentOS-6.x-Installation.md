@@ -16,6 +16,9 @@ Packages are installed using the `yum` package manager as the `root` user.
  7. [SeAT - Permissions](#seat-permissions)
  8. [SELinux](#selinux)
  9. [SeAT - Setup](#seat-setup)
+ 10. [Supervisor](#supervisor)
+ 11. [Crontab](#crontab)
+ 12. [Webserver - Apache](#webserver-apache)
 
 ### repositories
 Due to the nature of CentOS 6.x packaging and the limitations in getting 'bleeding edge' software with it, we need to add some extra software repositories in order to get SeAT running. These repositories are known as the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) and [Remi](http://rpms.famillecollet.com/) repositories. Adding these repositories will allow us to get access to PHP 5.5+ which is a requirement for SeAT.
@@ -300,4 +303,110 @@ php artisan db:seed
 ```
 ```
 php artisan seat:admin:reset
+```
+
+### supervisor
+SeAT makes use of workers to actually process the update jobs that get scheduled. Think if the architecture as someone coming and dumping mail at the postoffice, and its up to say 4 workers to dig through the mail and sort it. Those 4 workers need a manager to ensure that they keep working. `supervisord` is a excellent candidate for the manager job.
+
+Lets install supervisor, start it and configure it to start automatically the next time the server boots:
+```
+yum install supervisor -y
+```
+```
+/etc/init.d/supervisord start
+```
+```
+chkconfig supervisord on
+```
+We now have to configure the actual workers that `supervisord` will manage. We do this by adding `program` configuration blocks to `/etc/supervisord.conf`. The sample below can simply be added to the bottom of the existing configuration file.  
+**Note** The sample has the program defined as [program:seat1]. If you want to run 4 workers, you need to add this to the supervisord.conf 4 times. So you will have 4 blocks with incrementing numbers ie. [program:seat1], [program:seat2], [program:seat3] & [program:seat4]. You also have to keep in mind where the `artisan` file is located. If you followed this guide to the T, it will be at `/var/www/seat/artisan`.
+
+So, open up `/etc/supervisord.conf` and paste the below block in at the bottom of the file:
+```
+[program:seat1]
+command=/usr/bin/php /var/www/seat/artisan queue:listen --queue=high,medium,low,default --tries 10 --timeout=3600
+directory=/var/www/seat
+stopwaitsecs=600
+user=apache
+stdout_logfile=/var/log/seat_out.log
+stdout_logfile_maxbytes=100MB
+stdout_logfile_backups=10
+stderr_logfile=/var/log/seat_err.log
+stderr_logfile_maxbytes=100MB
+stderr_logfile_backups=5
+```
+Save your file and reload `supervisord` so that it is aware of the changes that we have made:
+```
+supervisorctl reload
+```
+Lastly, check that everything is OK and the workers have started up:
+```
+[root@seat seat]# supervisorctl status
+seat1          RUNNING    pid 2677, uptime 0:01:13
+```
+If you do not have output such as in the above block, check the log files for any possible errors.
+
+### crontab
+So far, we have SeAT workers running meaning that it is ready to process jobs that enter the Queue. We now need a way to add jobs to that Queue for processing by the workers.  
+SeAT has a build in schedule for when what should run at which interval. With the cronjob, we are simply telling SeAT to check every minute "is there anything we should be doing?". We will add the cronjob as the `apache` user as this is the user that has had all its [permissions](#seat-permissions) configured earlier.
+
+Open up the crontab for `apache` with:
+```
+crontab -u apache -e
+```
+Next, paste the following line at the bottom of the file (remember to check the path if you chose one other that the one in this guide):
+```
+* * * * * /usr/bin/php /var/www/seat/artisan schedule:run 1>> /dev/null 2>&1
+```
+
+### webserver - apache
+In order to get the SeAT fronted running, we need to configure Apache to serve our SeAT installs `public/` folder. This is the only folder that should be internet facing. That small `index.php` is the gateway into the application.
+The Apache configuration itself will depend on how your server is set up. Generally, virtual hosting is the way to go, and this is what I will be showing here.
+
+If you are not going to use virtual hosting, the easiest to get going will probably to symlink `/var/www/seat/public/` to `/var/www/html/seat` and configuring apache to `AllowOverride All` in the `<Directory "/var/www/html">` section. This should have SeAT available at http://your-host-name-or-ip/seat after you restart apache.
+
+#### virtual host setup
+Getting the virtual host setup is as simple as creating a new configuration file (I usually call it the `sites-domain.conf`), and modifying it to match your setup. Everywhere you see `seat.local` as the hostname in the below examples it needs to be substituted to your actual domain.
+
+Lets prepare some directories. We create the directory `/var/www/html/seat.local` with:
+```
+mkdir /var/www/html/seat.local
+```
+Next we symlink the SeAT public directory there with:
+```
+ln -s /var/www/seat/public /var/www/html/seat.local/seat
+```
+
+Next, we have to configure Apache itself to know about the directories and stuff SeAT needs. We need to create that `sites-domain.conf` file I mentioned. This file should live in `/etc/httpd/conf.d`, so lets change directories there:
+```
+cd /etc/httpd/conf.d
+```
+Now, create the conf file. In my case, the domain is `seat.local`, so I will call it `seat.local.conf`. Add the following contents to that file:
+```
+<VirtualHost *:80>
+    ServerAdmin webmaster@your.domain
+    DocumentRoot "/var/www/html/seat.local"
+    ServerName seat.local
+    ServerAlias www.seat.local
+    ErrorLog "logs/seat.local-error_log"
+    CustomLog "logs/seat.local-access_log" common
+    <Directory "/var/www/html/seat.local">
+        AllowOverride All
+        Order allow,deny
+        Allow from all
+    </Directory>
+</VirtualHost>
+```
+With our config file created, we need to restart apache to read the new file:
+```
+apachectl restart
+```
+That should be it from a configuration perspective. We can confirm that everything is configured correctly by running:
+```
+[root@seat conf.d]# apachectl -t -D DUMP_VHOSTS
+httpd: Could not reliably determine the server's fully qualified domain name, using seat.localdomain for ServerName
+VirtualHost configuration:
+wildcard NameVirtualHosts and _default_ servers:
+*:80                   seat.local (/etc/httpd/conf.d/seat.local.conf:1)
+Syntax OK
 ```
