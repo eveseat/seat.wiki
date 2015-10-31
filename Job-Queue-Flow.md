@@ -1,5 +1,5 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
-The high level current flow of things when a job enters the system can be seen below:
+The current flow of things when a job enters the system can be seen below:
 
 ![Flow](http://i.imgur.com/TPgha3P.png)
 
