@@ -410,3 +410,5 @@ wildcard NameVirtualHosts and _default_ servers:
 *:80                   seat.local (/etc/httpd/conf.d/seat.local.conf:1)
 Syntax OK
 ```
+
+Thats it! SeAT should now be available at http://your-domain-or-ip/seat
