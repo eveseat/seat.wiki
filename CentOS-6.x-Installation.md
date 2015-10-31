@@ -7,7 +7,9 @@ We are going to assume you have root access to a fresh CentOS 6.x Server. Typica
 Packages are installed using the `yum` package manager as the `root` user.
 
 ### table of contents
- 1. [Repositories](#repositories)
+ 1. [Repositories](#repositories)  
+   i. [Epel](#epel)  
+   ii. [Remi](#remi)
  2. [Database](#database)
  3. [PHP & Apache](#php--apache)
  4. [Redis](#redis)
