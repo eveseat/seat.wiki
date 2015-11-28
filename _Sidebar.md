@@ -7,4 +7,5 @@
 * [[Development Guide|Development-Guide]]
 
 ## Developing for SeAT
+* [[Core Package Breakdown|Core-Package-Breakdown]]
 * [[SeAT Package Development|SeAT-Package-Develoment]]
