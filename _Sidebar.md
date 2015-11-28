@@ -5,3 +5,6 @@
 ## SeAT Updater Backend
 * [[Job Queue Flow|Job-Queue-Flow]]
 * [[Development Guide|Development-Guide]]
+
+## Developing for SeAT
+* [[SeAT Package Development|SeAT-Package-Develoment]]
