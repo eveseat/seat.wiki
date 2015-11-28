@@ -37,3 +37,33 @@ From here you pretty much free to do what you want. How you structure the packag
 ```
 
 This will obviously change as we progress making the package.
+
+## routes and controllers
+To start testing the API, we need to add a route and controller to process some requests and responses. My routes.php will have a global `Route::group()` to encapsulate the routes in the **Seat\Api** namespace as well as prefix them with `api/`.
+
+```php
+// File: routes.php
+Route::group([
+    'namespace' => 'Seat\Api\Http\Controllers',
+    'prefix' => 'api'
+], function () {
+
+    // Logic here
+});
+```
+
+Next, I add some logic with a route to `/`, update the base frameworks `composer.json` to autoload the **Seat\Api** namespace from the directory where my package lives, run `composer dump-autoload` and add the service provider to the *eveseat/seat* repositories `app.php` providers array. Lastly, I add a method to the service provider to load the routes and call it form the `boot()` method in the generated stub.
+
+```php
+/**
+* Include the routes
+*/
+public function add_routes()
+{
+
+    if (!$this->app->routesAreCached()) {
+        include __DIR__ . '/Http/routes.php';
+    }
+}
+```
+As a final test, I check that my route is accessible from a booted SeAT app. :)
