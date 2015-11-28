@@ -1,6 +1,9 @@
-## Install Guides
+## Guides
 * [[Generic Quick Installation|Quick-Installation]]
 * [[CentOS 6.x Installation|CentOS-6.x-Installation]]
+
+## Integration
+* [[SeAT API Reference|SeAT-API-Reference]]
 
 ## SeAT Updater Backend
 * [[Job Queue Flow|Job-Queue-Flow]]
