@@ -120,8 +120,25 @@ http post http://localhost:8000/api/v1/key Accept:application/json X-Token:12345
  * Description: *Edit an EVE API key in the database*
  * Sample Request: 
 ```bash
-# enables an EVE API Key
+# sets an api key to enabled for the eveapi updater
 http put http://localhost:8000/api/v1/key/1234 Accept:application/json X-Token:123456 enabled=1
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
+```
+
+### Delete an EVE API Key
+ * HTTP Verb: **DELETE**
+ * Endpoint: `/api/v1/key/{key_id}`
+ * Parameters: 
+  1. *key_id* - The keyID to delete
+ * Description: *Delete an EVE API key from the database*
+ * Sample Request: 
+```bash
+http delete http://localhost:8000/api/v1/key/1234 Accept:application/json X-Token:123456
 ```
  * Sample Response:
 ```json
