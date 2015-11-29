@@ -45,7 +45,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  2. [List Single](#get-a-single-eve-api-key)
  3. [Add an EVE API Key](#add-an-eve-api-key)
  4. [Edit an EVE API Key](#edit-an-eve-api-key)
- 5. [Delete an EVE API Key)(#delete-an-eve-api-key)
+ 5. [Delete an EVE API Key](#delete-an-eve-api-key)
 
 * **SeAT Users**
  1. [List All](#list-all-users)
