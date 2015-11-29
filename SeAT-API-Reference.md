@@ -50,9 +50,9 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **SeAT Users**
  1. [List All](#list-all-users)
  2. [Show Detail](#show-user-detail)
- 3. [Add a User](#add-an-eve-api-key)
- 4. [Edit a User](#edit-an-eve-api-key)
- 5. [Delete a User]()
+ 3. [Add a User](#add-a-seat-user)
+ 4. [Edit a User](#edit-a-user)
+ 5. [Delete a User](#delete-a-user)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -235,4 +235,59 @@ http get http://localhost:8000/api/v1/user/test Accept:application/json X-Token:
     ],
     "updated_at": "2015-11-26 21:11:12"
 }
+```
+
+### Add a SeAT User
+ * HTTP Verb: **POST**
+ * Endpoint: `/api/v1/user`
+ * Parameters: 
+  1. *username* - The username
+  2. *email* - The email address
+  3. *password* - The password for the user
+ * Description: *Adds a SeAT user*
+ * Sample Request: 
+```bash
+http post http://localhost:8000/api/v1/user Accept:application/json X-Token:123456 username=api_user email=test@localhost.local password=blahblah
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
+```
+
+### Edit a User
+ * HTTP Verb: **PUT**
+ * Endpoint: `/api/v1/user/{identifier}`
+ * Parameters: 
+  1. *identifier* - The identifier for the user. Can be either the user_id or name
+  2. All other values are optional to update the key
+ * Description: *Edit a SeAT User in the database*
+ * Sample Request: 
+```bash
+# changes a users password and make the user active
+http put http://localhost:8000/api/v1/user/api_user Accept:application/json X-Token:123456 password=blahblahr active=1
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
+```
+
+### Delete a User
+ * HTTP Verb: **DELETE**
+ * Endpoint: `/api/v1/user/{identifier}`
+ * Parameters: 
+  1. *identifier* - The identifier for the user. Can be either the user_id or name
+ * Description: *Delete a SeAT User from the database*
+ * Sample Request: 
+```bash
+http delete http://localhost:8000/api/v1/user/api_user Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
 ```
