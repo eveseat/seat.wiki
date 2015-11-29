@@ -45,6 +45,14 @@ All methods below have the requests and responses sampled using [httpie](https:/
  2. [List Single](#get-a-single-eve-api-key)
  3. [Add an EVE API Key](#add-an-eve-api-key)
  4. [Edit an EVE API Key](#edit-an-eve-api-key)
+ 5. [Delete an EVE API Key)(#delete-an-eve-api-key)
+
+* **SeAT Users**
+ 1. [List All](#list-all-users)
+ 2. [Show Detail](#get-a-single-eve-api-key)
+ 3. [Add a User](#add-an-eve-api-key)
+ 4. [Edit a User](#edit-an-eve-api-key)
+ 5. [Delete a User]()
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -145,4 +153,75 @@ http delete http://localhost:8000/api/v1/key/1234 Accept:application/json X-Toke
 [
     "ok"
 ]
+```
+
+### List all Users
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/user`
+ * Parameters: None
+ * Description: *List all SeAT Users from the database.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/user Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "active": 0,
+        "created_at": "2015-11-21 14:12:07",
+        "email": "admin@seat.local",
+        "id": 1,
+        "last_login": "2015-11-29 08:18:28",
+        "last_login_source": "::1",
+        "name": "admin",
+        "updated_at": "2015-11-29 08:18:28"
+    },
+    {
+        "active": 0,
+        "created_at": "2015-11-26 18:58:29",
+        "email": "test@test.com",
+        "id": 2,
+        "last_login": "2015-11-26 18:58:29",
+        "last_login_source": "::1",
+        "name": "test",
+        "updated_at": "2015-11-26 21:11:12"
+    }
+]
+```
+
+### Show User Detail
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/user/{identifier}`
+ * Parameters: 
+  1. *identifier* - The identifier for the user. Can be either the user_id or name
+ * Description: *Get details for a single SeAT User. Shows owned EVE API keys, Roles and Affiliations*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/user/test Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "active": 0,
+    "affiliations": [],
+    "created_at": "2015-11-26 18:58:29",
+    "email": "test@test.com",
+    "id": 2,
+    "keys": [],
+    "last_login": "2015-11-26 18:58:29",
+    "last_login_source": "::1",
+    "name": "test",
+    "roles": [
+        {
+            "id": 2,
+            "pivot": {
+                "role_id": 2,
+                "user_id": 2
+            },
+            "title": "Corp Accountants"
+        }
+    ],
+    "updated_at": "2015-11-26 21:11:12"
+}
 ```
