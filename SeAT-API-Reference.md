@@ -27,6 +27,14 @@ $ curl -X GET -H "X-Token:123456" http://localhost:8000/api/v1/key
 < Content-Type: application/json
 ```
 
+## errors
+All SeAT API responses will include the appropriate HTTP response codes. You should check this for error handling purposes. Some sample response codes could be:
+
+* HTTP 200 OK - The request was successful.
+* HTTP 404 Not Found - The requested endpoint could not be found.
+* HTTP 422 Unprocessable Entity - Typically, input validation has failed. The response json should contain the errors.
+* HTTP 500 Internal Server Error - Something bad has happened. Check the server and Laravel log files for more details.
+
 ***
 
 ## endpoints for version1 (`/api/v1`)
@@ -35,6 +43,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **Eve Api Keys**
  1. [List All](#list-all-eve-api-keys)
  2. [List Single](#get-a-single-eve-api-key)
+ 3. [Add EVE API Key](#add-an-eve-api-key)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -78,4 +87,19 @@ http get http://localhost:8000/api/v1/key/123445 Accept:application/json X-Token
     "user_id": 1,
     "v_code": "IDT1wqjWtl9QGFGHPb5Zj0kle7EnQxWDiscH64aN44qhE07oOBTfCCLFmc3uj2Hf"
 }
+```
+
+### Add an EVE API Key
+ * HTTP Verb: **POST**
+ * Endpoint: `/api/v1/key`  
+ * Description: *Add an EVE API key to the database*
+ * Sample Request: 
+```bash
+http post http://localhost:8000/api/v1/key Accept:application/json X-Token:123456 key_id=123 v_code=JYKyPvIv75PN58UWcRcPHrtYKb4ySThFBk3n2qN4eaYGgCr1mrJbOwvQfHqNnf5k
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
 ```
