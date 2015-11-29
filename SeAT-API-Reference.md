@@ -43,7 +43,8 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **Eve Api Keys**
  1. [List All](#list-all-eve-api-keys)
  2. [List Single](#get-a-single-eve-api-key)
- 3. [Add EVE API Key](#add-an-eve-api-key)
+ 3. [Add an EVE API Key](#add-an-eve-api-key)
+ 4. [Edit an EVE API Key](#edit-an-eve-api-key)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -102,6 +103,25 @@ http get http://localhost:8000/api/v1/key/123445 Accept:application/json X-Token
  * Sample Request: 
 ```bash
 http post http://localhost:8000/api/v1/key Accept:application/json X-Token:123456 key_id=123 v_code=JYKyPvIv75PN58UWcRcPHrtYKb4ySThFBk3n2qN4eaYGgCr1mrJbOwvQfHqNnf5k
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
+```
+
+### Edit an EVE API Key
+ * HTTP Verb: **PUT**
+ * Endpoint: `/api/v1/key/{key_id}`
+ * Parameters: 
+  1. *key_id* - The keyID to update
+  2. All other values are optional to update the key
+ * Description: *Edit an EVE API key in the database*
+ * Sample Request: 
+```bash
+# enables an EVE API Key
+http put http://localhost:8000/api/v1/key/1234 Accept:application/json X-Token:123456 enabled=1
 ```
  * Sample Response:
 ```json
