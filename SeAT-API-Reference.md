@@ -49,7 +49,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 * **SeAT Users**
  1. [List All](#list-all-users)
- 2. [Show Detail](#get-a-single-eve-api-key)
+ 2. [Show Detail](#show-user-detail)
  3. [Add a User](#add-an-eve-api-key)
  4. [Edit a User](#edit-an-eve-api-key)
  5. [Delete a User]()
@@ -208,7 +208,18 @@ http get http://localhost:8000/api/v1/user/test Accept:application/json X-Token:
     "created_at": "2015-11-26 18:58:29",
     "email": "test@test.com",
     "id": 2,
-    "keys": [],
+    "keys": [
+        {
+            "created_at": "2015-11-21 14:12:40",
+            "disabled_calls": null,
+            "enabled": 1,
+            "key_id": 1234,
+            "last_error": "221:Illegal page request! Please verify the access granted by the key you are using!",
+            "updated_at": "2015-11-21 14:14:17",
+            "user_id": 2,
+            "v_code": "JYKyPvIv75PN58UWcRcPHrtYKb4ySThFBk3n2qN4eaYGgCr1mrJbOwvQfHqNnf5k"
+        }
+    ],
     "last_login": "2015-11-26 18:58:29",
     "last_login_source": "::1",
     "name": "test",
@@ -219,7 +230,7 @@ http get http://localhost:8000/api/v1/user/test Accept:application/json X-Token:
                 "role_id": 2,
                 "user_id": 2
             },
-            "title": "Corp Accountants"
+            "title": "Corp Accountant"
         }
     ],
     "updated_at": "2015-11-26 21:11:12"
