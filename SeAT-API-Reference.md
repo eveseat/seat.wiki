@@ -96,8 +96,8 @@ http get http://localhost:8000/api/v1/key/123445 Accept:application/json X-Token
  * HTTP Verb: **POST**
  * Endpoint: `/api/v1/key`
  * Parameters: 
-  1. *key_id* - The key id
-  2. *v_code* - The EVE API Key vCode
+  1. *key_id* - The keyID to add
+  2. *v_code* - The vCode to add
  * Description: *Add an EVE API key to the database*
  * Sample Request: 
 ```bash
