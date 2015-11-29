@@ -47,7 +47,8 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
- * Endpoint: `/api/v1/key`  
+ * Endpoint: `/api/v1/key`
+ * Parameters: None
  * Description: *List all recorded EVE API Keys from the database.*
  * Sample Request: 
 ```bash
@@ -69,7 +70,9 @@ http get http://localhost:8000/api/v1/key Accept:application/json X-Token:123456
 
 ### Get a single EVE API Key
  * HTTP Verb: **GET**
- * Endpoint: `/api/v1/key/{key_id}`  
+ * Endpoint: `/api/v1/key/{key_id}`
+ * Parameters: 
+  1. *key_id* - The keyID to retrieve
  * Description: *Get details for a single EVE API Key.*
  * Sample Request: 
 ```bash
@@ -91,7 +94,10 @@ http get http://localhost:8000/api/v1/key/123445 Accept:application/json X-Token
 
 ### Add an EVE API Key
  * HTTP Verb: **POST**
- * Endpoint: `/api/v1/key`  
+ * Endpoint: `/api/v1/key`
+ * Parameters: 
+  1. *key_id* - The key id
+  2. *v_code* - The EVE API Key vCode
  * Description: *Add an EVE API key to the database*
  * Sample Request: 
 ```bash
