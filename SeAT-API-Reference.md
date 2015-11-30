@@ -105,6 +105,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  13. [Standings](#corporation-standings)
  14. [Wallet Divisions](#corporation-wallet-divisions)
  15. [Wallet Journal](#corporation-wallet-journal)
+ 16. [Wallet Transactions](#corporation-wallet-transactions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1913,7 +1914,7 @@ http get http://localhost:8000/api/v1/corporation/wallet-divisions/123456 Accept
  * Description: *Get a corporations wallet journal. Returns the last 1000 entries*
  * Sample Request: 
 ```bash
-http get http://localhost:8000/api/v1/corporation/wallet-journal/878023749 Accept:application/json X-Token:123456
+http get http://localhost:8000/api/v1/corporation/wallet-journal/123456 Accept:application/json X-Token:123456
 ```
  * Sample Response:
 ```json
@@ -1939,6 +1940,45 @@ http get http://localhost:8000/api/v1/corporation/wallet-journal/878023749 Accep
         "refTypeID": 85,
         "refTypeName": "Bounty Prizes",
         "updated_at": "2015-11-27 12:22:24"
+    }
+]
+```
+
+### Corporation Wallet Transactions
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/wallet-transactions/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations wallet transactions. Returns the last 1000 entries*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/wallet-transactions/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "accountKey": 1006,
+        "characterID": 123456,
+        "characterName": "Bob",
+        "clientID": 123456,
+        "clientName": "Core Industry CRY",
+        "clientTypeID": 1376,
+        "corporationID": 123456,
+        "created_at": "2015-11-21 14:20:13",
+        "hash": "cb72c321ce34cf8a2f232849caac9a29",
+        "journalTransactionID": 11799102551,
+        "price": "23250000.00",
+        "quantity": 1,
+        "stationID": 60014890,
+        "stationName": "D7-ZAC VIII - Moon 1 - D7-ZAC CO2 Stronghold",
+        "transactionDateTime": "2015-10-22 10:00:25",
+        "transactionFor": "corporation",
+        "transactionID": 4103106946,
+        "transactionType": "buy",
+        "typeID": 31628,
+        "typeName": "Medium Warhead Calefaction Catalyst II",
+        "updated_at": "2015-11-21 14:20:13"
     }
 ]
 ```
