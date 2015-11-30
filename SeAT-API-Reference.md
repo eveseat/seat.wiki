@@ -57,9 +57,6 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **SeAT Roles**
  1. [List All](#list-all-roles)
  2. [Show Detail](#show-role-detail)
- 3. [Add a User](#add-a-seat-user)
- 4. [Edit a User](#edit-a-user)
- 5. [Delete a User](#delete-a-user)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
