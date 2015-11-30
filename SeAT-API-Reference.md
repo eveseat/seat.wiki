@@ -86,6 +86,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  19. [Notifications](#character-notifications)
  20. [Planetary Interaction](#character-planetary-interaction)
  21. [Standings](#character-standings)
+ 22. [Research](#character-research)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -829,8 +830,8 @@ http get http://localhost:8000/api/v1/character/contracts/123456 Accept:applicat
         "endStationID": 61000655,
         "endlocation": "2D-0SO XI - Tax Evasion No More",
         "forCorp": 0,
-        "issuerCorpID": 878023749,
-        "issuerID": 609771066,
+        "issuerCorpID": 123456,
+        "issuerID": 123456,
         "numDays": 0,
         "price": "0.00",
         "reward": "0.00",
@@ -1324,6 +1325,49 @@ http get http://localhost:8000/api/v1/character/standings/123456 Accept:applicat
         "standing": -9.41,
         "type": "factions",
         "updated_at": "2015-11-21 14:57:08"
+    }
+]
+```
+
+### Character Research
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/research/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters research.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/research/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "agentID": 3013751,
+        "basePrice": "10000000.0000",
+        "capacity": 0,
+        "characterID": 123456,
+        "created_at": "2015-11-21 14:57:02",
+        "description": "Skill and knowledge of Plasma physics and its use in the development of advanced technology. \r\n\r\nUsed primarily in the research of particle blaster weaponry as well as plasma based missiles and smartbombs. \r\n\r\nAllows Plasma Physics research to be performed with the help of a research agent. 1% reduction in manufacturing time for all items requiring Plasma Physics per level.\r\n\r\nNeeded for all research and manufacturing operations on related blueprints.",
+        "groupID": 270,
+        "iconID": 33,
+        "id": 47,
+        "itemID": 3013751,
+        "itemName": "Charie Porelotta",
+        "marketGroupID": 375,
+        "mass": 0,
+        "pointsPerDay": 61.25,
+        "portionSize": 1,
+        "published": 1,
+        "raceID": 4,
+        "remainderPoints": 77302.81,
+        "researchStartDate": "2013-12-13 00:19:43",
+        "skillTypeID": 11441,
+        "soundID": null,
+        "typeID": 11441,
+        "typeName": "Plasma Physics",
+        "updated_at": "2015-11-24 12:28:33",
+        "volume": 0.01
     }
 ]
 ```
