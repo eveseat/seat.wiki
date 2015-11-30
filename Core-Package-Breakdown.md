@@ -1,10 +1,9 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 ## understanding the core SeAT packages
 
-* **eveseat/seat** [link](https://github.com/eveseat/seat)  
-Namespace: **App**  
-This is the main SeAT repository. It does not really contain much logic. It should actually be seen as the glue between all of the packages. This is the repository that is cloned when a new installation is done.  
-The most important part of this repository is the service providers that are bootstrapped with the application. The [providers array](https://github.com/eveseat/seat/blob/master/config/app.php#L111) has the default Laravel providers as well as the SeAT providers at the end. These providers tell the application where to find routes, views, configs etc. For more detailed information, refer to the [Laravel 5.1 documentation](http://laravel.com/docs/5.1/providers). When you write your package, the user will have to add your provider to this very providers array for the package to become available, just like the SeAT core packages.
+* **eveseat/api** [link](https://github.com/eveseat/api)  
+Namespace: **Seat\Api**  
+This repository contains all of the SeAT Api Endpoints. A full description of available methods can be found here: [[SeAT API Reference|SeAT-API-Reference]]
 
 * **eveseat/console** [link](https://github.com/eveseat/console)  
 Namespace: **Seat\Console**  
@@ -17,6 +16,11 @@ This repository is the heart of the EVE API update logic. It is responsible for 
 * **eveseat/web** [link](https://github.com/eveseat/eveapi)  
 Namespace: **Seat\Eveapi**  
 This repository contains the web interface for SeAT. It contains by far the most complex [service provider](https://github.com/eveseat/web/blob/master/src/WebServiceProvider.php) and will undoubtedly become the prime example/reference when developing packages for SeAT. This package is also the only one that has a permissions / ACL concept. Refer the to the permissions wiki document for more information.
+
+* **eveseat/seat** [link](https://github.com/eveseat/seat)  
+Namespace: **App**  
+This is the main SeAT repository. It does not really contain much logic. It should actually be seen as the glue between all of the packages. This is the repository that is cloned when a new installation is done.  
+The most important part of this repository is the service providers that are bootstrapped with the application. The [providers array](https://github.com/eveseat/seat/blob/master/config/app.php#L111) has the default Laravel providers as well as the SeAT providers at the end. These providers tell the application where to find routes, views, configs etc. For more detailed information, refer to the [Laravel 5.1 documentation](http://laravel.com/docs/5.1/providers). When you write your package, the user will have to add your provider to this very providers array for the package to become available, just like the SeAT core packages.
 
 * **eveseat/services** [link](https://github.com/eveseat/services)  
 Namespace: **Seat\Services**  
