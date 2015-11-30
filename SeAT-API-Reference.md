@@ -84,6 +84,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  17. [Account Info](#character-account-info)
  18. [Mail](#character-mail)
  19. [Notifications](#character-notifications)
+ 20. [Planetary Interaction](#character-planetary-interaction)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1265,6 +1266,37 @@ http get http://localhost:8000/api/v1/character/notifications/123456 Accept:appl
         "text": "applicationText: blah",
         "typeID": 128,
         "updated_at": "-0001-11-30 00:00:00"
+    }
+]
+```
+
+### Character Planetary Interaction
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/pi/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters planetary colonies.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/pi/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "created_at": "2015-11-21 14:21:01",
+        "lastUpdate": "2013-06-08 19:58:45",
+        "numberOfPins": 4,
+        "ownerID": 123456,
+        "ownerName": "Bob",
+        "planetID": 40318582,
+        "planetName": "Ommare IX",
+        "planetTypeID": 13,
+        "planetTypeName": "Planet (Gas)",
+        "solarSystemID": 30005027,
+        "solarSystemName": "Ommare",
+        "updated_at": "2015-11-21 14:21:01",
+        "upgradeLevel": 3
     }
 ]
 ```
