@@ -73,6 +73,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  6. [Market Orders](#character-market-orders)
  7. [Contracts](#character-contracts)
  8. [Character Sheet](#character-sheet)
+ 9. [Skills](#character-skills)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -882,4 +883,48 @@ http get http://localhost:8000/api/v1/character/sheet/123456 Accept:application/
     "updated_at": "2015-11-25 14:17:38",
     "willpower": 17
 }
+```
+
+### Character Skills
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/skills/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters skills.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/skills/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "anchorable": 0,
+        "anchored": 0,
+        "basePrice": "2000000.0000",
+        "capacity": 0,
+        "categoryID": 16,
+        "characterID": 123456,
+        "created_at": "2015-11-21 14:56:03",
+        "description": "Grants the Wing Commander the ability to pass on their bonuses to an additional Squadron per skill level, up to a maximum of 5 Squadrons. \r\n\r\n<font color=\"0xffF67828\"><b>This skill cannot be trained on Trial Accounts.</b></font> ",
+        "fittableNonSingleton": 0,
+        "groupID": 258,
+        "groupName": "Leadership",
+        "iconID": null,
+        "id": 28834,
+        "level": 2,
+        "marketGroupID": 370,
+        "mass": 0,
+        "portionSize": 1,
+        "published": 1,
+        "raceID": 4,
+        "skillpoints": 11314,
+        "soundID": null,
+        "typeID": 11574,
+        "typeName": "Wing Command",
+        "updated_at": "2015-11-21 14:56:03",
+        "useBasePrice": 1,
+        "volume": 0.01
+    }
+]
 ```
