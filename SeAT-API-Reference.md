@@ -71,6 +71,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  4. [Industry](#character-industry)
  5. [Killmails](#character-killmails)
  6. [Market Orders](#character-market-orders)
+ 7. [Contracts](#character-contracts)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -781,6 +782,51 @@ http get http://localhost:8000/api/v1/character/market-orders/123456 Accept:appl
         "volEntered": 1,
         "volRemaining": 1,
         "volume": 195
+    }
+]
+```
+
+### Character Contracts
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/contracts/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a list of the characters contracts.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/contracts/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "acceptorID": 123456,
+        "assigneeID": 123456,
+        "availability": "Private",
+        "buyout": "0.00",
+        "characterID": 123456,
+        "collateral": "0.00",
+        "contractID": 98201250,
+        "created_at": "2015-11-21 14:56:12",
+        "dateAccepted": "2015-10-23 11:53:20",
+        "dateCompleted": "2015-10-23 11:53:20",
+        "dateExpired": "2015-11-06 11:52:59",
+        "dateIssued": "2015-10-23 11:52:59",
+        "endStationID": 61000655,
+        "endlocation": "2D-0SO XI - Tax Evasion No More",
+        "forCorp": 0,
+        "issuerCorpID": 878023749,
+        "issuerID": 609771066,
+        "numDays": 0,
+        "price": "0.00",
+        "reward": "0.00",
+        "startStationID": 61000655,
+        "startlocation": "2D-0SO XI - Tax Evasion No More",
+        "status": "Completed",
+        "title": "",
+        "type": "ItemExchange",
+        "updated_at": "2015-11-21 14:56:12",
+        "volume": 112000
     }
 ]
 ```
