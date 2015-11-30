@@ -80,6 +80,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  13. [Wallet Transactions](#character-wallet-transactions)
  14. [Employment History](#character-employment-history)
  15. [Implants](#character-implants)
+ 16. [Jump Clones](#character-jump-clones)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1137,6 +1138,46 @@ http get http://localhost:8000/api/v1/character/implants/123456 Accept:applicati
         "typeID": 10221,
         "typeName": "Cybernetic Subprocessor - Standard",
         "updated_at": "2015-11-25 14:17:38"
+    }
+]
+```
+
+### Character Jump Clones
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/jump-clones/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters jump clones.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/jump-clones/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "basePrice": null,
+        "capacity": 0,
+        "characterID": 123456,
+        "cloneName": "",
+        "created_at": "2015-11-25 14:17:38",
+        "description": "",
+        "groupID": 23,
+        "iconID": 34,
+        "jumpCloneID": 23063005,
+        "locID": 61000802,
+        "location": "3V8-LJ IV - DOKDO-SUPREMACY",
+        "locationID": 61000802,
+        "marketGroupID": null,
+        "mass": 0,
+        "portionSize": 1,
+        "published": 0,
+        "raceID": null,
+        "soundID": null,
+        "typeID": 164,
+        "typeName": "Clone Grade Alpha",
+        "updated_at": "2015-11-25 14:17:38",
+        "volume": 1
     }
 ]
 ```
