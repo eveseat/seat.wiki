@@ -58,9 +58,10 @@ All methods below have the requests and responses sampled using [httpie](https:/
  1. [List All](#list-all-roles)
  2. [Show Detail](#show-role-detail)
 
-* **SeAT Roles Query**
- 1. [User has Role](#user-has-role)
- 2. [Show Detail](#show-role-detail)
+* **SeAT Access Query**
+ 1. [List Available Permissions](#list-all-permissions)
+ 2. [User has Role](#user-has-role)
+ 3. [Show Detail](#user-has-permission)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -392,6 +393,49 @@ http get http://localhost:8000/api/v1/role/2 Accept:application/json X-Token:123
 }
 ```
 
+### List all Permissions
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/role/query/permissions`
+ * Parameters: None
+ * Description: *List all of the possible SeAT Permissions.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/role/query/permissions Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "0": "superuser",
+    "1": "queue_manager",
+    "apikey": [
+        "delete",
+        "detail",
+        "toggle_status",
+        "list",
+        "update"
+    ],
+    "character": [
+        "assets",
+        "calendar",
+        "contacts",
+        "contracts",
+        "industry",
+        "killmails",
+        "list",
+        "mail",
+        "market_orders",
+        "notifications",
+        "pi",
+        "research_agents",
+        "skills",
+        "standings",
+        "sheet",
+        "wallet_journal",
+        "wallet_transactions"
+    ]
+}
+```
+
 ### User has Role
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/role/query/role-check/{user_identifier}/{role_identifier}`
@@ -408,4 +452,20 @@ http get "http://localhost:8000/api/v1/role/query/role-check/admin/Corp Accounta
  * Sample Response:
 ```json
 true
+```
+
+### User has Permission
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/role/query/permission-check/{user_identifier}/{permission}`
+ * Parameters:
+  1. *user_identifier* - The identifier for the User. Can be either the user_id or name
+  2. *permission* - The identifier for the Permission. Available permissions can be found at the [permissions list](#list-all-permissions)
+ * Description: *Determine if a SeAT user has a specific SeAT Permission* **NOTE** This endpoint does not honor affiliation rules!**
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/role/query/permission-check/test/corporation.assets Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+false
 ```
