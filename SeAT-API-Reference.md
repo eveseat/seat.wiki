@@ -104,6 +104,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  12. [Corporation Sheet](#corporation-sheet)
  13. [Standings](#corporation-standings)
  14. [Wallet Divisions](#corporation-wallet-divisions)
+ 15. [Wallet Journal](#corporation-wallet-journal)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1900,6 +1901,44 @@ http get http://localhost:8000/api/v1/corporation/wallet-divisions/123456 Accept
         "description": "Mercenary Wallet Division",
         "id": 8,
         "updated_at": "2015-11-21 14:19:14"
+    }
+]
+```
+
+### Corporation Wallet Journal
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/wallet-journal/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations wallet journal. Returns the last 1000 entries*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/wallet-journal/878023749 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "accountKey": 1000,
+        "amount": "1363368.75",
+        "argID1": 123456,
+        "argName1": "X-CFN6",
+        "balance": "1.40",
+        "corporationID": 123456,
+        "created_at": "2015-11-27 12:22:24",
+        "date": "2015-11-17 19:28:54",
+        "hash": "5cc3cf718cb50be07bd7909ad13ed62e",
+        "owner1TypeID": 2,
+        "owner2TypeID": 1375,
+        "ownerID1": 123456,
+        "ownerID2": 123456,
+        "ownerName1": "Bob",
+        "ownerName2": "Bob",
+        "reason": "24001:2,24014:1,24015:1,24016:1,24017:1,24018:1,24095:1,24149:5,24150:6,",
+        "refID": 11902387979,
+        "refTypeID": 85,
+        "refTypeName": "Bounty Prizes",
+        "updated_at": "2015-11-27 12:22:24"
     }
 ]
 ```
