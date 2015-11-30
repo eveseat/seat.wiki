@@ -98,6 +98,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  6. [Killmails](#corporation-killmails)
  7. [Market Orders](#corporation-market-orders)
  8. [Member Security](#corporation-member-security)
+ 9. [Member Security Logs](#corporation-member-security-logs)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1691,7 +1692,7 @@ TBA
 
 ### Corporation Member Security
  * HTTP Verb: **GET**
- * Endpoint: `/api/v1/corporationmember-security/{corporation_id}`
+ * Endpoint: `/api/v1/corporation/member-security/{corporation_id}`
  * Parameters: 
   1. *corporation_id* - The corporationID for the query
  * Description: *Get a corporations member security roles.*
@@ -1711,6 +1712,36 @@ http get http://localhost:8000/api/v1/corporation/member-security/123456 Accept:
         "roleName": "roleDirector",
         "roleType": "grantableRolesAtOther",
         "updated_at": "2015-11-27 14:01:18"
+    }
+]
+```
+
+### Corporation Member Security Logs
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/member-security-logs/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations member security roles changelog.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/member-security-logs/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "changeTime": "2015-10-25 13:19:00",
+        "characterID": 123456,
+        "characterName": "Bob",
+        "corporationID": 123456,
+        "created_at": "2015-11-21 14:19:43",
+        "hash": "cce3b9e3e0da5756939cf06d5ab923bd",
+        "issuerID": 123456,
+        "issuerName": "Bob",
+        "newRoles": "[{\"8192\":\"roleHangarCanTake1\"},{\"1048576\":\"roleHangarCanQuery1\"},{\"4398046511104\":\"roleContainerCanTake1\"}]",
+        "oldRoles": "[]",
+        "roleLocationType": "rolesAtBase",
+        "updated_at": "2015-11-21 14:19:43"
     }
 ]
 ```
