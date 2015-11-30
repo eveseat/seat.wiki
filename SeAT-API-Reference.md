@@ -61,7 +61,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **SeAT Access Query**
  1. [List Available Permissions](#list-all-permissions)
  2. [User has Role](#user-has-role)
- 3. [Show Detail](#user-has-permission)
+ 3. [User has Permission](#user-has-permission)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
