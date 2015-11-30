@@ -58,10 +58,13 @@ All methods below have the requests and responses sampled using [httpie](https:/
  1. [List All](#list-all-roles)
  2. [Show Detail](#show-role-detail)
 
-* **SeAT Access Query**
+* **SeAT Access Queries**
  1. [List Available Permissions](#list-all-permissions)
  2. [User has Role](#user-has-role)
  3. [User has Permission](#user-has-permission)
+
+* **SeAT Authentication**
+ 1. [Validate SeAT Credentials](#validate-seat-credentials)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -468,4 +471,20 @@ http get http://localhost:8000/api/v1/role/query/permission-check/test/corporati
  * Sample Response:
 ```json
 false
+```
+
+### Validate SeAT Credentials
+ * HTTP Verb: **POST**
+ * Endpoint: `/api/v1/user/auth/login`
+ * Parameters: 
+  1. *username* - The username
+  2. *password* - The password for the user
+ * Description: *Validates SeAT User Credentials*
+ * Sample Request: 
+```bash
+http post http://localhost:8000/api/v1/user/auth/login Accept:application/json X-Token:123456 username=api_user password=blahblah
+```
+ * Sample Response:
+```json
+true
 ```
