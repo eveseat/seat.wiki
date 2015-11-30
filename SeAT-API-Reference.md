@@ -64,6 +64,9 @@ All methods below have the requests and responses sampled using [httpie](https:/
  3. [User has Permission](#user-has-permission)
  4. [Validate SeAT Credentials](#validate-seat-credentials)
 
+* **Character Information**
+ 1. [Assets](#character-assets)
+
 ### List all EVE API Keys
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/key`
@@ -485,4 +488,53 @@ http post http://localhost:8000/api/v1/user/auth/login Accept:application/json X
  * Sample Response:
 ```json
 true
+```
+
+### Character Assets
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/assets/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters assets list.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/assets/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "anchorable": 0,
+        "anchored": 0,
+        "basePrice": null,
+        "capacity": 115,
+        "categoryID": 6,
+        "characterID": 123456,
+        "created_at": "2015-11-21 15:17:48",
+        "description": "The Impairor-class rookie ship has been mass-produced by the Amarr Empire for decades. It is the most common spacevessel sighted within the Amarrian boundaries, and is used both as a basic trade vessel and as a small-scale slave transport. ",
+        "fittableNonSingleton": 0,
+        "flag": 4,
+        "groupID": 237,
+        "groupName": "Rookie ship",
+        "iconID": 0,
+        "itemID": 1012596637277,
+        "locID": 61000423,
+        "location": "NLO-3Z VI - NLO ne proletalo",
+        "locationID": 61000423,
+        "marketGroupID": 1816,
+        "mass": 1148000,
+        "portionSize": 1,
+        "published": 1,
+        "quantity": 1,
+        "raceID": 4,
+        "rawQuantity": -1,
+        "singleton": 1,
+        "soundID": 20063,
+        "typeID": 596,
+        "typeName": "Impairor",
+        "updated_at": "2015-11-21 15:17:48",
+        "useBasePrice": 0,
+        "volume": 28100
+    }
+]
 ```
