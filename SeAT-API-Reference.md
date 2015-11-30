@@ -102,6 +102,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  10. [Member Security Titles](#corporation-member-security-titles)
  11. [Member Tracking](#corporation-member-tracking)
  12. [Sheet](#corporation-sheet)
+ 13. [Standings](#corporation-standings)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1850,4 +1851,30 @@ http get http://localhost:8000/api/v1/corporation/sheet/123456 Accept:applicatio
     "updated_at": "2015-11-27 13:54:51",
     "url": ""
 }
+```
+
+### Corporation Standings
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/standings/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations standings.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/standings/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "corporationID": 123456,
+        "created_at": "2015-11-25 14:27:33",
+        "fromID": 3018426,
+        "fromName": "Poreg Murchor",
+        "id": 3455,
+        "standing": 2.15,
+        "type": "agents",
+        "updated_at": "2015-11-25 14:27:33"
+    }
+]
 ```
