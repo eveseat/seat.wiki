@@ -69,6 +69,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  2. [Contacts](#character-contacts)
  3. [Character Info](#character-info)
  4. [Industry](#character-industry)
+ 5. [Killmails](#character-killmails)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -612,7 +613,7 @@ http get http://localhost:8000/api/v1/character/info/123456 Accept:application/j
 
 ### Character Industry
  * HTTP Verb: **GET**
- * Endpoint: `/api/v1/character/info/{character_id}`
+ * Endpoint: `/api/v1/character/industry/{character_id}`
  * Parameters: 
   1. *character_id* - The characterID for the query
  * Description: *Get a list of the characters industry jobs.*
@@ -661,6 +662,68 @@ http get http://localhost:8000/api/v1/character/industry/123456 Accept:applicati
         "teamID": 0,
         "timeInSeconds": 24000,
         "updated_at": "2015-11-25 13:59:31"
+    }
+]
+```
+
+### Character Killmails
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/killmails/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a list of the characters killmails.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/killmails/609771066 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "allianceID": 123456,
+        "allianceName": "Bob Alliance",
+        "basePrice": null,
+        "capacity": 0,
+        "celestialIndex": null,
+        "characterID": 123456,
+        "characterName": "Bob",
+        "constellationID": 20000124,
+        "corporationID": 123456,
+        "corporationName": "Bob's Corp",
+        "created_at": "2015-11-25 14:17:51",
+        "damageTaken": 464,
+        "description": "Standard capsule.",
+        "factionID": 0,
+        "factionName": "",
+        "groupID": 5,
+        "iconID": 73,
+        "itemID": 30000848,
+        "itemName": "M-OEE8",
+        "killID": 50337764,
+        "killTime": "2015-11-24 17:15:10",
+        "marketGroupID": null,
+        "mass": 32000,
+        "moonID": 0,
+        "orbitID": null,
+        "orbitIndex": null,
+        "ownerID": 123456,
+        "portionSize": 1,
+        "published": 0,
+        "raceID": 16,
+        "radius": 4145289179056,
+        "regionID": 10000010,
+        "security": -0.218329,
+        "shipTypeID": 670,
+        "solarSystemID": null,
+        "soundID": 20080,
+        "typeID": 5,
+        "typeName": "Capsule",
+        "updated_at": "2015-11-25 14:17:51",
+        "victimID": 1209964167,
+        "volume": 1000,
+        "x": -1.4759869943375e+17,
+        "y": 7.9788702592936e+16,
+        "z": 2.0063317959704e+17
     }
 ]
 ```
