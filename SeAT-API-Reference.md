@@ -83,6 +83,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  16. [Jump Clones](#character-jump-clones)
  17. [Account Info](#character-account-info)
  18. [Mail](#character-mail)
+ 19. [Notifications](#character-notifications)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1234,6 +1235,36 @@ http get http://localhost:8000/api/v1/character/mail/123456 Accept:application/j
         "toCorpOrAllianceID": 123456,
         "toListID": 0,
         "updated_at": "2015-11-21 14:20:40"
+    }
+]
+```
+
+### Character Notifications
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/notifications/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters notifications.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/notifications/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "created_at": "-0001-11-30 00:00:00",
+        "desc": "Mercenary Invitation Accepted",
+        "id": 128,
+        "notificationID": 537637998,
+        "read": 0,
+        "senderID": 123456,
+        "senderName": "Bob",
+        "sentDate": "2015-11-18 08:34:00",
+        "text": "applicationText: blah",
+        "typeID": 128,
+        "updated_at": "-0001-11-30 00:00:00"
     }
 ]
 ```
