@@ -87,6 +87,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  20. [Planetary Interaction](#character-planetary-interaction)
  21. [Standings](#character-standings)
  22. [Research](#character-research)
+ 23. [Calendar Events](#character-calendar-events)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1368,6 +1369,38 @@ http get http://localhost:8000/api/v1/character/research/123456 Accept:applicati
         "typeName": "Plasma Physics",
         "updated_at": "2015-11-24 12:28:33",
         "volume": 0.01
+    }
+]
+```
+
+### Character Calendar Events
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/calendar/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters upcoming calendar events.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/calendar/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "created_at": "2015-11-23 19:01:42",
+        "duration": 60,
+        "eventDate": "2015-11-24 17:00:00",
+        "eventID": 1254322,
+        "eventText": "To be tested:\r\nNew visual damage effects\r\n\r\nPlease refer to <a href=\"http://community.eveonline.com/news/news-channels/eve-online-news/check-out-the-new-visual-damage-effects-join-the-mass-test-november-24/\">this news item</a> for more info about this test.\r\n\r\nEasily connect to Singularity by using the <a href=\"https://forums.eveonline.com/default.aspx?g=posts&m=6140581\">new EVE Launcher (beta)</a>!\r\n\r\nAll participants will receive a reward of two million free skill points on Singularity.",
+        "eventTitle": "Mass test on Singularity",
+        "id": 377,
+        "importance": 0,
+        "ownerID": 1,
+        "ownerName": "EVE System",
+        "ownerTypeID": 0,
+        "response": "Undecided",
+        "updated_at": "2015-11-23 19:01:42"
     }
 ]
 ```
