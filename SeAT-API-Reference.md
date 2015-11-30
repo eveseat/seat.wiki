@@ -66,6 +66,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 * **Character Information**
  1. [Assets](#character-assets)
+ 2. [Contacts](#character-contacts)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -535,6 +536,33 @@ http get http://localhost:8000/api/v1/character/assets/123456 Accept:application
         "updated_at": "2015-11-21 15:17:48",
         "useBasePrice": 0,
         "volume": 28100
+    }
+]
+```
+
+### Character Contacts
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/contacts/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters contacts list.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/contacts/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "contactID": 123,
+        "contactName": "Bob",
+        "contactTypeID": 16159,
+        "created_at": "2015-11-21 15:17:55",
+        "inWatchlist": 0,
+        "labelMask": 0,
+        "standing": -10,
+        "updated_at": "2015-11-21 15:17:55"
     }
 ]
 ```
