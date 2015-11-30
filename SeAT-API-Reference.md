@@ -58,6 +58,10 @@ All methods below have the requests and responses sampled using [httpie](https:/
  1. [List All](#list-all-roles)
  2. [Show Detail](#show-role-detail)
 
+* **SeAT Roles Query**
+ 1. [User has Role](#user-has-role)
+ 2. [Show Detail](#show-role-detail)
+
 ### List all EVE API Keys
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/key`
@@ -386,4 +390,22 @@ http get http://localhost:8000/api/v1/role/2 Accept:application/json X-Token:123
         }
     ]
 }
+```
+
+### User has Role
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/role/query/role-check/{user_identifier}/{role_identifier}`
+ * Parameters:
+  1. *user_identifier* - The identifier for the User. Can be either the user_id or name
+  2. *role_identifier* - The identifier for the Role. Can be either the role_id or title
+ * Description: *Determine if a SeAT user has a specific SeAT Role*
+ * Sample Request: 
+```bash
+// Note the quotes around the URL. If your role names have spaces in them,
+// make sure you properly url encode them before adding it to the URL itself.
+http get "http://localhost:8000/api/v1/role/query/role-check/admin/Corp Accountants" Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+true
 ```
