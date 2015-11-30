@@ -91,6 +91,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 * **Corporation Information**
  1. [Assets](#corporation-assets)
+ 2. [Contacts](#corporation-contacts)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1452,6 +1453,32 @@ http get http://localhost:8000/api/v1/corporation/assets/123456 Accept:applicati
         "updated_at": "2015-11-24 16:31:54",
         "useBasePrice": 0,
         "volume": 1
+    }
+]
+```
+
+### Corporation Contacts
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/assets/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations contacts list.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/contacts/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "contactID": 123456,
+        "contactName": "Bob",
+        "contactTypeID": 2,
+        "corporationID": 123456,
+        "created_at": "2015-11-24 16:31:56",
+        "labelMask": 0,
+        "standing": -5,
+        "updated_at": "2015-11-24 16:31:56"
     }
 ]
 ```
