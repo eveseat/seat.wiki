@@ -92,6 +92,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **Corporation Information**
  1. [Assets](#corporation-assets)
  2. [Contacts](#corporation-contacts)
+ 3. [Contracts](#corporation-contracts)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1479,6 +1480,51 @@ http get http://localhost:8000/api/v1/corporation/contacts/123456 Accept:applica
         "labelMask": 0,
         "standing": -5,
         "updated_at": "2015-11-24 16:31:56"
+    }
+]
+```
+
+### Corporation Contracts
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/contracts/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations contracts list.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/contracts/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "acceptorID": 123456,
+        "assigneeID": 123456,
+        "availability": "Private",
+        "buyout": "0.00",
+        "collateral": "0.00",
+        "contractID": 98168646,
+        "corporationID": 123456,
+        "created_at": "2015-11-21 14:19:05",
+        "dateAccepted": "2015-10-28 22:57:33",
+        "dateCompleted": "2015-10-28 22:57:33",
+        "dateExpired": "2015-11-05 12:19:58",
+        "dateIssued": "2015-10-22 12:19:58",
+        "endStationID": 61000393,
+        "endlocation": "UMI-KK VII - 2Dont relist in my Fing station",
+        "forCorp": 0,
+        "issuerCorpID": 123456,
+        "issuerID": 123456,
+        "numDays": 0,
+        "price": "315000000.00",
+        "reward": "0.00",
+        "startStationID": 61000393,
+        "startlocation": "UMI-KK VII - 2Dont relist in my Fing station",
+        "status": "Completed",
+        "title": "heavy missile cerb",
+        "type": "ItemExchange",
+        "updated_at": "2015-11-21 14:19:05",
+        "volume": 92000
     }
 ]
 ```
