@@ -94,6 +94,8 @@ All methods below have the requests and responses sampled using [httpie](https:/
  2. [Contacts](#corporation-contacts)
  3. [Contracts](#corporation-contracts)
  4. [Divisions](#corporation-divisions)
+ 5. [Industry](#corporation-industry)
+ 6. [Killmails](#corporation-killmails)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1550,6 +1552,122 @@ http get http://localhost:8000/api/v1/corporation/divisions/123456 Accept:applic
         "description": "Division 7",
         "id": 7,
         "updated_at": "2015-11-21 14:19:14"
+    }
+]
+```
+
+### Corporation Industry
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/industry/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations industry jobs.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/industry/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "activityID": 8,
+        "activityName": "Invention",
+        "blueprintID": 1019085176157,
+        "blueprintLocationID": 2147483647,
+        "blueprintTypeID": 31056,
+        "blueprintTypeName": "Medium Trimark Armor Pump I Blueprint",
+        "completedCharacterID": 0,
+        "completedDate": "0001-01-01 00:00:00",
+        "corporationID": 98149539,
+        "cost": 28719,
+        "created_at": "2015-11-22 11:20:29",
+        "description": "The process of creating a more advanced item based on an existing item",
+        "endDate": "2015-11-21 05:23:02",
+        "facilityID": 2147483647,
+        "facilityName": null,
+        "iconNo": "33_02",
+        "installerID": 123456,
+        "installerName": "Bob",
+        "jobID": 280518524,
+        "licensedRuns": 60,
+        "outputLocationID": 2147483647,
+        "pauseDate": "0001-01-01 00:00:00",
+        "probability": 1,
+        "productTypeID": 31060,
+        "productTypeName": "Medium Trimark Armor Pump II Blueprint",
+        "published": 1,
+        "runs": 3,
+        "solarSystemID": 30002691,
+        "solarSystemName": "Crielere",
+        "startDate": "2015-11-20 23:51:32",
+        "stationID": 2147483647,
+        "status": 1,
+        "successfulRuns": 0,
+        "teamID": 0,
+        "timeInSeconds": 19890,
+        "updated_at": "2015-11-23 19:15:33"
+    }
+]
+```
+
+### Corporation Killmails
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/killmails/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations killmails.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/killmails/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "allianceID": 123456,
+        "allianceName": "Bob Alliance",
+        "basePrice": null,
+        "capacity": 430,
+        "celestialIndex": null,
+        "characterID": 123456,
+        "characterName": "Bob",
+        "constellationID": 20000124,
+        "corporationID": 123456,
+        "corporationName": "Bob Corp",
+        "created_at": "2015-11-27 13:54:58",
+        "damageTaken": 3956,
+        "description": "Released in YC 117 as the result of the first Republic Fleet joint research project to include engineers from all seven Minmatar tribes, the Svipul is a powerful symbol of inter-tribal unity for many Republic citizens.\r\n\r\nAlthough the contributions of engineers from the Nefantar and Starkmanir tribes were fairly minor, a large delegation from the Vo-Lakat Thukker caravan and donations from Republic loyalist capsuleers across the cluster were invaluable to the development of this incredibly adaptable warship.",
+        "factionID": 0,
+        "factionName": "",
+        "groupID": 5,
+        "iconID": null,
+        "itemID": 30000848,
+        "itemName": "M-OEE8",
+        "killID": 123456,
+        "killTime": "2015-11-25 11:13:53",
+        "marketGroupID": 1953,
+        "mass": 1500000,
+        "moonID": 0,
+        "orbitID": null,
+        "orbitIndex": null,
+        "ownerID": 123456,
+        "portionSize": 1,
+        "published": 1,
+        "raceID": 2,
+        "radius": 4145289179056,
+        "regionID": 10000010,
+        "security": -0.218329,
+        "shipTypeID": 34562,
+        "solarSystemID": null,
+        "soundID": 20074,
+        "typeID": 5,
+        "typeName": "Svipul",
+        "updated_at": "2015-11-27 13:54:58",
+        "victimID": 123456,
+        "volume": 47000,
+        "x": -1.4759869943375e+17,
+        "y": 7.9788702592936e+16,
+        "z": 2.0063317959704e+17
     }
 ]
 ```
