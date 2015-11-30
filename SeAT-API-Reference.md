@@ -101,8 +101,9 @@ All methods below have the requests and responses sampled using [httpie](https:/
  9. [Member Security Logs](#corporation-member-security-logs)
  10. [Member Security Titles](#corporation-member-security-titles)
  11. [Member Tracking](#corporation-member-tracking)
- 12. [Sheet](#corporation-sheet)
+ 12. [Corporation Sheet](#corporation-sheet)
  13. [Standings](#corporation-standings)
+ 14. [Wallet Divisions](#corporation-wallet-divisions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1875,6 +1876,30 @@ http get http://localhost:8000/api/v1/corporation/standings/123456 Accept:applic
         "standing": 2.15,
         "type": "agents",
         "updated_at": "2015-11-25 14:27:33"
+    }
+]
+```
+
+### Corporation Wallet Divisions
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/wallet-divisions/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations wallet divisions.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/wallet-divisions/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "accountKey": 10000,
+        "corporationID": 87812345623749,
+        "created_at": "2015-11-21 14:19:14",
+        "description": "Mercenary Wallet Division",
+        "id": 8,
+        "updated_at": "2015-11-21 14:19:14"
     }
 ]
 ```
