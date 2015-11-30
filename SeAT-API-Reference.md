@@ -54,6 +54,13 @@ All methods below have the requests and responses sampled using [httpie](https:/
  4. [Edit a User](#edit-a-user)
  5. [Delete a User](#delete-a-user)
 
+* **SeAT Roles**
+ 1. [List All](#list-all-roles)
+ 2. [Show Detail](#show-role-detail)
+ 3. [Add a User](#add-a-seat-user)
+ 4. [Edit a User](#edit-a-user)
+ 5. [Delete a User](#delete-a-user)
+
 ### List all EVE API Keys
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/key`
@@ -290,4 +297,96 @@ http delete http://localhost:8000/api/v1/user/api_user Accept:application/json X
 [
     "ok"
 ]
+```
+
+### List all Roles
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/role`
+ * Parameters: None
+ * Description: *List all recorded Roles from the database.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/role Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "id": 1,
+        "title": "Superuser"
+    },
+    {
+        "id": 2,
+        "title": "Corp Accountants"
+    }
+]
+```
+
+### Show Role Detail
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/role/{identifier}`
+ * Parameters: 
+  1. *identifier* - The identifier for the Role. Can be either the role_id or title
+ * Description: *Get details for a single SeAT Role. Shows Users with the Role, Permissions as well as Affiliations*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/role/2 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "affiliations": [
+        {
+            "affiliation": 123456,
+            "id": 2,
+            "pivot": {
+                "affiliation_id": 2,
+                "role_id": 2
+            },
+            "type": "corp"
+        }
+    ],
+    "id": 2,
+    "permissions": [
+        {
+            "id": 2,
+            "pivot": {
+                "permission_id": 2,
+                "role_id": 2
+            },
+            "title": "corporation.wallet_journal"
+        }
+    ],
+    "title": "Corp Accountants",
+    "users": [
+        {
+            "active": 0,
+            "created_at": "2015-11-21 14:12:07",
+            "email": "admin@seat.local",
+            "id": 1,
+            "last_login": "2015-11-30 03:55:44",
+            "last_login_source": "::1",
+            "name": "admin",
+            "pivot": {
+                "role_id": 2,
+                "user_id": 1
+            },
+            "updated_at": "2015-11-30 03:55:44"
+        },
+        {
+            "active": 0,
+            "created_at": "2015-11-26 18:58:29",
+            "email": "test@test.com",
+            "id": 2,
+            "last_login": "2015-11-26 18:58:29",
+            "last_login_source": "::1",
+            "name": "test",
+            "pivot": {
+                "role_id": 2,
+                "user_id": 2
+            },
+            "updated_at": "2015-11-26 21:11:12"
+        }
+    ]
+}
 ```
