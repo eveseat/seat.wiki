@@ -67,6 +67,8 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **Character Information**
  1. [Assets](#character-assets)
  2. [Contacts](#character-contacts)
+ 3. [Character Info](#character-info)
+ 4. [Industry](#character-industry)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -563,6 +565,102 @@ http get http://localhost:8000/api/v1/character/contacts/123456 Accept:applicati
         "labelMask": 0,
         "standing": -10,
         "updated_at": "2015-11-21 15:17:55"
+    }
+]
+```
+
+### Character Info
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/info/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get information about the character.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/info/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "accountBalance": "9349819.63",
+    "alliance": null,
+    "allianceDate": null,
+    "allianceID": null,
+    "ancestry": "Cyber Knights",
+    "ancestryID": 37,
+    "bloodline": "Khanid",
+    "bloodlineID": 13,
+    "characterID": 123456,
+    "characterName": "Bob",
+    "corporation": "Bob's Corp",
+    "corporationDate": "2013-08-19 13:34:00",
+    "corporationID": 123456,
+    "corporationName": "Bob's Corp",
+    "created_at": "2015-11-21 14:14:50",
+    "keyID": 1111223,
+    "lastKnownLocation": "CO-7BI",
+    "nextTrainingEnds": null,
+    "race": "Amarr",
+    "securityStatus": "0.0000000000000",
+    "shipName": "Bob's Sarum Magnate",
+    "shipTypeID": 29248,
+    "shipTypeName": "Magnate",
+    "skillPoints": 1219086,
+    "updated_at": "2015-11-21 15:17:42"
+}
+```
+
+### Character Industry
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/info/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a list of the characters industry jobs.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/industry/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "activityID": 1,
+        "activityName": "Manufacturing",
+        "blueprintID": 1004842307489,
+        "blueprintLocationID": 60013072,
+        "blueprintTypeID": 2517,
+        "blueprintTypeName": "Nova Rocket Blueprint",
+        "characterID": 123456,
+        "completedCharacterID": 0,
+        "completedDate": "0001-01-01 00:00:00",
+        "cost": 0,
+        "created_at": "2015-11-21 14:37:35",
+        "description": "Manufacturing",
+        "endDate": "2012-12-06 15:42:50",
+        "facilityID": 60013072,
+        "facilityName": "WY-9LL VIII - Moon 3 - Dominations Testing Facilities",
+        "iconNo": "18_02",
+        "id": 23,
+        "installerID": 123456,
+        "installerName": "Bob",
+        "jobID": 159368411,
+        "licensedRuns": 0,
+        "outputLocationID": 60013072,
+        "pauseDate": "0001-01-01 00:00:00",
+        "probability": 0,
+        "productTypeID": 2516,
+        "productTypeName": "Nova Rocket",
+        "published": 1,
+        "runs": 100,
+        "solarSystemID": 30004621,
+        "solarSystemName": "WY-9LL",
+        "startDate": "2012-12-06 09:02:50",
+        "stationID": 60013072,
+        "status": 1,
+        "successfulRuns": 0,
+        "teamID": 0,
+        "timeInSeconds": 24000,
+        "updated_at": "2015-11-25 13:59:31"
     }
 ]
 ```
