@@ -99,6 +99,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  7. [Market Orders](#corporation-market-orders)
  8. [Member Security](#corporation-member-security)
  9. [Member Security Logs](#corporation-member-security-logs)
+ 10. [Member Security Titles](#corporation-member-security-titles)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1742,6 +1743,31 @@ http get http://localhost:8000/api/v1/corporation/member-security-logs/123456 Ac
         "oldRoles": "[]",
         "roleLocationType": "rolesAtBase",
         "updated_at": "2015-11-21 14:19:43"
+    }
+]
+```
+
+### Corporation Member Security Titles
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/member-security-titles/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations member security titles assignments.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/member-security-titles/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "characterName": "Bob",
+        "corporationID": 123456,
+        "created_at": "2015-11-27 14:01:18",
+        "titleID": 16384,
+        "titleName": "Member",
+        "updated_at": "2015-11-27 14:01:18"
     }
 ]
 ```
