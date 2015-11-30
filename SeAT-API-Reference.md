@@ -77,6 +77,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  10. [Skill In Training](#character-skill-in-training)
  11. [Skill Queue](#character-skill-queue)
  12. [Wallet Journal](#character-wallet-journal)
+ 13. [Wallet Transactions](#character-wallet-transactions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1049,6 +1050,42 @@ http get http://localhost:8000/api/v1/character/wallet-journal/123456 Accept:app
         "taxAmount": "0.00",
         "taxReceiverID": 0,
         "updated_at": "2015-11-27 12:22:24"
+    }
+]
+```
+
+### Character Wallet Transactions
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/wallet-transactions/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters wallet transactions. Returns the last 1000 entries*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/wallet-transactions/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "clientID": 123456,
+        "clientName": "Bob",
+        "clientTypeID": 1383,
+        "created_at": "2015-11-21 14:57:20",
+        "hash": "c9d87c8dea4023f96e8305026340b196",
+        "journalTransactionID": 11766105679,
+        "price": "1249500.00",
+        "quantity": 1,
+        "stationID": 61000802,
+        "stationName": "3V8-LJ IV - DOKDO-SUPREMACY",
+        "transactionDateTime": "2015-10-13 13:49:33",
+        "transactionFor": "personal",
+        "transactionID": 4094239844,
+        "transactionType": "buy",
+        "typeID": 3244,
+        "typeName": "Warp Disruptor II",
+        "updated_at": "2015-11-21 14:57:20"
     }
 ]
 ```
