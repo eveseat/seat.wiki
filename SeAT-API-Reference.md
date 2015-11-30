@@ -70,6 +70,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  3. [Character Info](#character-info)
  4. [Industry](#character-industry)
  5. [Killmails](#character-killmails)
+ 6. [Market Orders](#character-market-orders)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -674,7 +675,7 @@ http get http://localhost:8000/api/v1/character/industry/123456 Accept:applicati
  * Description: *Get a list of the characters killmails.*
  * Sample Request: 
 ```bash
-http get http://localhost:8000/api/v1/character/killmails/609771066 Accept:application/json X-Token:123456
+http get http://localhost:8000/api/v1/character/killmails/123456 Accept:application/json X-Token:123456
 ```
  * Sample Response:
 ```json
@@ -724,6 +725,62 @@ http get http://localhost:8000/api/v1/character/killmails/609771066 Accept:appli
         "x": -1.4759869943375e+17,
         "y": 7.9788702592936e+16,
         "z": 2.0063317959704e+17
+    }
+]
+```
+
+### Character Market Orders
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/market-orders/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a list of the characters market orders.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/market-orders/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "accountKey": 1000,
+        "anchorable": 1,
+        "anchored": 0,
+        "basePrice": null,
+        "bid": 0,
+        "capacity": 0,
+        "categoryID": 22,
+        "charID": 123456,
+        "created_at": "2015-11-21 14:56:54",
+        "description": "A Medium deployable self powered unit that prevents warping within its area of effect. ",
+        "duration": 90,
+        "escrow": "0.00",
+        "fittableNonSingleton": 0,
+        "groupID": 361,
+        "groupName": "Mobile Warp Disruptor",
+        "iconID": 0,
+        "id": 643,
+        "issued": "2015-08-28 09:33:49",
+        "marketGroupID": 405,
+        "mass": 0,
+        "minVolume": 1,
+        "orderID": 4239146614,
+        "orderState": 0,
+        "portionSize": 1,
+        "price": "6428570.71",
+        "published": 1,
+        "raceID": null,
+        "range": 32767,
+        "soundID": null,
+        "stationID": 60015138,
+        "stationName": "Dihra V - 24th Imperial Crusade Logistic Support",
+        "typeID": 12199,
+        "typeName": "Mobile Medium Warp Disruptor I",
+        "updated_at": "2015-11-21 14:56:54",
+        "useBasePrice": 0,
+        "volEntered": 1,
+        "volRemaining": 1,
+        "volume": 195
     }
 ]
 ```
