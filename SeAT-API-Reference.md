@@ -101,6 +101,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  9. [Member Security Logs](#corporation-member-security-logs)
  10. [Member Security Titles](#corporation-member-security-titles)
  11. [Member Tracking](#corporation-member-tracking)
+ 12. [Sheet](#corporation-sheet)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1808,4 +1809,45 @@ http get http://localhost:8000/api/v1/corporation/member-tracking/123456 Accept:
         "updated_at": "2015-11-21 14:19:41"
     }
 ]
+```
+
+### Corporation Sheet
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/sheet/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations sheet.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/sheet/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "allianceID": 123456,
+    "allianceName": "Bob Alliance",
+    "ceoID": 91279102,
+    "ceoName": "Bob",
+    "color1": 674,
+    "color2": 674,
+    "color3": 680,
+    "corporationID": 123456,
+    "corporationName": "Bob Corp",
+    "created_at": "2015-11-21 14:19:14",
+    "description": "",
+    "factionID": 0,
+    "graphicID": 0,
+    "memberCount": 71,
+    "memberLimit": 2300,
+    "shape1": 568,
+    "shape2": 576,
+    "shape3": 513,
+    "shares": 1000,
+    "stationID": 60003754,
+    "stationName": "Perimeter II - Moon 1 - Caldari Navy Assembly Plant",
+    "taxRate": "0.00",
+    "ticker": "BOB.",
+    "updated_at": "2015-11-27 13:54:51",
+    "url": ""
+}
 ```
