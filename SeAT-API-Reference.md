@@ -75,6 +75,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  8. [Character Sheet](#character-sheet)
  9. [Skills](#character-skills)
  10. [Skill In Training](#character-skill-in-training)
+ 11. [Skill Queue](#character-skill-queue)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -969,4 +970,45 @@ http get http://localhost:8000/api/v1/character/skill-in-training/123456 Accept:
     "updated_at": "2015-11-24 12:28:36",
     "volume": 0.01
 }
+```
+
+### Character Skill Queue
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/skill-queue/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a the current queue for a character.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/skill-queue/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+   {
+        "basePrice": "20000000.0000",
+        "capacity": 0,
+        "characterID": 123456,
+        "created_at": "2015-11-24 12:28:38",
+        "description": "Skill for operation of Interdictors.\r\n\r\n<font color=\"0xffF67828\"><b>This skill cannot be trained on Trial Accounts.</b></font>",
+        "endSP": 1280000,
+        "endTime": "2016-06-28 01:02:56",
+        "groupID": 257,
+        "iconID": 33,
+        "level": 5,
+        "marketGroupID": 377,
+        "mass": 0,
+        "portionSize": 1,
+        "published": 1,
+        "queuePosition": 11,
+        "raceID": null,
+        "soundID": null,
+        "startSP": 226275,
+        "startTime": "2016-06-06 20:00:11",
+        "typeID": 12098,
+        "typeName": "Interdictors",
+        "updated_at": "2015-11-24 12:28:38",
+        "volume": 0.01
+    }
+]
 ```
