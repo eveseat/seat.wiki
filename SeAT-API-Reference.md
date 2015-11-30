@@ -78,6 +78,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  11. [Skill Queue](#character-skill-queue)
  12. [Wallet Journal](#character-wallet-journal)
  13. [Wallet Transactions](#character-wallet-transactions)
+ 14. [Employment History](#character-employment-history)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1086,6 +1087,31 @@ http get http://localhost:8000/api/v1/character/wallet-transactions/123456 Accep
         "typeID": 3244,
         "typeName": "Warp Disruptor II",
         "updated_at": "2015-11-21 14:57:20"
+    }
+]
+```
+
+### Character Employment History
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/employment-history/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters employment history.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/employment-history/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "corporationID": 1000169,
+        "corporationName": "Center for Advanced Studies",
+        "created_at": "2015-11-21 14:17:39",
+        "recordID": 3207893,
+        "startDate": "2006-11-16 05:36:00",
+        "updated_at": "2015-11-21 14:17:39"
     }
 ]
 ```
