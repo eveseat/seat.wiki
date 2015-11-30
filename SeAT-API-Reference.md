@@ -89,6 +89,9 @@ All methods below have the requests and responses sampled using [httpie](https:/
  22. [Research](#character-research)
  23. [Calendar Events](#character-calendar-events)
 
+* **Corporation Information**
+ 1. [Assets](#corporation-assets)
+
 ### List all EVE API Keys
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/key`
@@ -1401,6 +1404,54 @@ http get http://localhost:8000/api/v1/character/calendar/123456 Accept:applicati
         "ownerTypeID": 0,
         "response": "Undecided",
         "updated_at": "2015-11-23 19:01:42"
+    }
+]
+```
+
+### Corporation Assets
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/assets/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations assets list.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/assets/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "anchorable": 0,
+        "anchored": 0,
+        "basePrice": null,
+        "capacity": 0,
+        "categoryID": 3,
+        "corporationID": 123456,
+        "created_at": "2015-11-24 16:31:54",
+        "description": "",
+        "fittableNonSingleton": 0,
+        "flag": 83,
+        "groupID": 16,
+        "groupName": "Station Services",
+        "iconID": null,
+        "itemID": 228127261,
+        "location": "Half VII - Moon 1 - CONCORD Bureau",
+        "locationID": 66012455,
+        "marketGroupID": null,
+        "mass": 0,
+        "portionSize": 1,
+        "published": 0,
+        "quantity": 1,
+        "raceID": null,
+        "rawQuantity": -1,
+        "singleton": 1,
+        "soundID": null,
+        "typeID": 27,
+        "typeName": "Office",
+        "updated_at": "2015-11-24 16:31:54",
+        "useBasePrice": 0,
+        "volume": 1
     }
 ]
 ```
