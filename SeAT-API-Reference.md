@@ -93,6 +93,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  1. [Assets](#corporation-assets)
  2. [Contacts](#corporation-contacts)
  3. [Contracts](#corporation-contracts)
+ 4. [Divisions](#corporation-divisions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1525,6 +1526,30 @@ http get http://localhost:8000/api/v1/corporation/contracts/123456 Accept:applic
         "type": "ItemExchange",
         "updated_at": "2015-11-21 14:19:05",
         "volume": 92000
+    }
+]
+```
+
+### Corporation Divisions
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/divisions/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations contracts list.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/divisions/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "accountKey": 1006,
+        "corporationID": 123456,
+        "created_at": "2015-11-21 14:19:14",
+        "description": "Division 7",
+        "id": 7,
+        "updated_at": "2015-11-21 14:19:14"
     }
 ]
 ```
