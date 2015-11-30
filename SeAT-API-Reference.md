@@ -96,6 +96,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  4. [Divisions](#corporation-divisions)
  5. [Industry](#corporation-industry)
  6. [Killmails](#corporation-killmails)
+ 7. [Market Orders](#corporation-market-orders)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1670,4 +1671,19 @@ http get http://localhost:8000/api/v1/corporation/killmails/123456 Accept:applic
         "z": 2.0063317959704e+17
     }
 ]
+```
+
+### Corporation Market Orders
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/market-orders/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations market orders.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/market-orders/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+TBA
 ```
