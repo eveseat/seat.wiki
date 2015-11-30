@@ -81,6 +81,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  14. [Employment History](#character-employment-history)
  15. [Implants](#character-implants)
  16. [Jump Clones](#character-jump-clones)
+ 17. [Account Info](#character-account-info)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1180,4 +1181,27 @@ http get http://localhost:8000/api/v1/character/jump-clones/123456 Accept:applic
         "volume": 1
     }
 ]
+```
+
+### Character Account Info
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/account-info/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters account information.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/account-info/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "createDate": "2013-11-29 07:18:00",
+    "created_at": "2015-11-21 14:17:37",
+    "keyID": 123456,
+    "logonCount": 2639,
+    "logonMinutes": 242426,
+    "paidUntil": "2015-12-19 12:49:41",
+    "updated_at": "2015-11-25 14:17:26"
+}
 ```
