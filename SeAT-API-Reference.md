@@ -97,6 +97,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  5. [Industry](#corporation-industry)
  6. [Killmails](#corporation-killmails)
  7. [Market Orders](#corporation-market-orders)
+ 8. [Member Security](#corporation-member-security)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1686,4 +1687,30 @@ http get http://localhost:8000/api/v1/corporation/market-orders/123456 Accept:ap
  * Sample Response:
 ```json
 TBA
+```
+
+### Corporation Member Security
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporationmember-security/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations member security roles.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/member-security/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "characterName": "Bob",
+        "corporationID": 123456,
+        "created_at": "2015-11-27 14:01:18",
+        "roleID": 1,
+        "roleName": "roleDirector",
+        "roleType": "grantableRolesAtOther",
+        "updated_at": "2015-11-27 14:01:18"
+    }
+]
 ```
