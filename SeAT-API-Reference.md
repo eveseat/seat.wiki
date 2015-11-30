@@ -76,6 +76,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  9. [Skills](#character-skills)
  10. [Skill In Training](#character-skill-in-training)
  11. [Skill Queue](#character-skill-queue)
+ 12. [Wallet Journal](#character-wallet-journal)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1009,6 +1010,45 @@ http get http://localhost:8000/api/v1/character/skill-queue/123456 Accept:applic
         "typeName": "Interdictors",
         "updated_at": "2015-11-24 12:28:38",
         "volume": 0.01
+    }
+]
+```
+
+### Character Wallet Journal
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/wallet-journal/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters wallet journal. Returns the last 1000 entries*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/wallet-journal/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "amount": "10249.55",
+        "argID1": 123456,
+        "argName1": "YI-8ZM",
+        "balance": "34081939.17",
+        "characterID": 123456,
+        "created_at": "2015-11-27 12:22:24",
+        "date": "2015-10-13 09:54:13",
+        "hash": "3e2d590ad1113863ec687bc5f22b1159",
+        "owner1TypeID": 2,
+        "owner2TypeID": 1378,
+        "ownerID1": 123456,
+        "ownerID2": 123456,
+        "ownerName1": "CONCORD",
+        "ownerName2": "Bob",
+        "reason": "23441:1,",
+        "refID": 11765665857,
+        "refTypeID": 85,
+        "refTypeName": "Bounty Prizes",
+        "taxAmount": "0.00",
+        "taxReceiverID": 0,
+        "updated_at": "2015-11-27 12:22:24"
     }
 ]
 ```
