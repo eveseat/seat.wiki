@@ -74,6 +74,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  7. [Contracts](#character-contracts)
  8. [Character Sheet](#character-sheet)
  9. [Skills](#character-skills)
+ 10. [Skill In Training](#character-skill-in-training)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -927,4 +928,45 @@ http get http://localhost:8000/api/v1/character/skills/123456 Accept:application
         "volume": 0.01
     }
 ]
+```
+
+### Character Skill In Training
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/skill-in-training/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a the current skill in training for a character.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/skill-in-training/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "basePrice": "4000000.0000",
+    "capacity": 0,
+    "characterID": 123456,
+    "created_at": "2015-11-21 14:57:04",
+    "currentTQTime": "2015-11-24 12:28:36",
+    "description": "Skill for the operation of Electronic Attack Frigates. \r\n\r\n<font color=\"0xffF67828\"><b>This skill cannot be trained on Trial Accounts.</b></font>",
+    "groupID": 257,
+    "iconID": 33,
+    "marketGroupID": 377,
+    "mass": 0,
+    "portionSize": 1,
+    "published": 1,
+    "raceID": null,
+    "skillInTraining": 1,
+    "soundID": null,
+    "trainingDestinationSP": 181020,
+    "trainingEndTime": "2015-11-25 15:25:33",
+    "trainingStartSP": 33911,
+    "trainingStartTime": "2015-11-22 16:21:32",
+    "trainingToLevel": 4,
+    "trainingTypeID": 28615,
+    "typeID": 28615,
+    "typeName": "Electronic Attack Ships",
+    "updated_at": "2015-11-24 12:28:36",
+    "volume": 0.01
+}
 ```
