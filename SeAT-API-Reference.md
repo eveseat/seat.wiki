@@ -85,6 +85,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  18. [Mail](#character-mail)
  19. [Notifications](#character-notifications)
  20. [Planetary Interaction](#character-planetary-interaction)
+ 21. [Standings](#character-standings)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1297,6 +1298,32 @@ http get http://localhost:8000/api/v1/character/pi/123456 Accept:application/jso
         "solarSystemName": "Ommare",
         "updated_at": "2015-11-21 14:21:01",
         "upgradeLevel": 3
+    }
+]
+```
+
+### Character Standings
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/standings/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters standings.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/standings/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "characterID": 123456,
+        "created_at": "2015-11-21 14:57:08",
+        "fromID": 500020,
+        "fromName": "Serpentis",
+        "id": 10459,
+        "standing": -9.41,
+        "type": "factions",
+        "updated_at": "2015-11-21 14:57:08"
     }
 ]
 ```
