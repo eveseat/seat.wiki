@@ -82,6 +82,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  15. [Implants](#character-implants)
  16. [Jump Clones](#character-jump-clones)
  17. [Account Info](#character-account-info)
+ 18. [Mail](#character-mail)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1204,4 +1205,35 @@ http get http://localhost:8000/api/v1/character/account-info/123456 Accept:appli
     "paidUntil": "2015-12-19 12:49:41",
     "updated_at": "2015-11-25 14:17:26"
 }
+```
+
+### Character Mail
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/mail/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters mail.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/mail/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "body": "Stuff",
+        "characterID": 123456,
+        "created_at": "2015-11-21 14:20:40",
+        "id": 8115,
+        "messageID": 123456,
+        "senderID": 123456,
+        "senderName": "Bob",
+        "sentDate": "2015-10-21 06:24:00",
+        "title": "Stuff",
+        "toCharacterIDs": "",
+        "toCorpOrAllianceID": 123456,
+        "toListID": 0,
+        "updated_at": "2015-11-21 14:20:40"
+    }
+]
 ```
