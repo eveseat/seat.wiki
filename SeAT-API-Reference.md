@@ -62,9 +62,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  1. [List Available Permissions](#list-all-permissions)
  2. [User has Role](#user-has-role)
  3. [User has Permission](#user-has-permission)
-
-* **SeAT Authentication**
- 1. [Validate SeAT Credentials](#validate-seat-credentials)
+ 4. [Validate SeAT Credentials](#validate-seat-credentials)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
