@@ -72,6 +72,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  5. [Killmails](#character-killmails)
  6. [Market Orders](#character-market-orders)
  7. [Contracts](#character-contracts)
+ 8. [Character Sheet](#character-sheet)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -829,4 +830,56 @@ http get http://localhost:8000/api/v1/character/contracts/123456 Accept:applicat
         "volume": 112000
     }
 ]
+```
+
+### Character Sheet
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/sheet/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters character sheet.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/sheet/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+{
+    "DoB": "2006-11-16 05:36:00",
+    "allianceID": 123456,
+    "allianceName": "Bob's Alliance",
+    "ancestry": "Artists",
+    "ancestryID": 16,
+    "balance": "101524292.93",
+    "bloodLine": "Intaki",
+    "bloodLineID": 8,
+    "characterID": 123456,
+    "charisma": 17,
+    "cloneJumpDate": "2015-09-21 06:21:39",
+    "cloneName": "Clone Grade Alpha",
+    "cloneSkillPoints": 0,
+    "cloneTypeID": 164,
+    "corporationID": 123456,
+    "corporationName": "Bob's Corporation",
+    "created_at": "2015-11-21 14:56:03",
+    "factionID": 0,
+    "factionName": "",
+    "freeRespecs": 0,
+    "freeSkillPoints": 0,
+    "gender": "Male",
+    "homeStationID": 123456,
+    "intelligence": 23,
+    "jumpActivation": "2015-11-24 08:09:00",
+    "jumpFatigue": "2015-11-24 09:00:32",
+    "jumpLastUpdate": "2015-11-24 08:03:17",
+    "lastRespecDate": "2012-12-13 22:50:46",
+    "lastTimedRespec": "2012-12-13 22:50:46",
+    "memory": 19,
+    "name": "Sso",
+    "perception": 23,
+    "race": "Gallente",
+    "remoteStationDate": "2014-12-15 08:11:21",
+    "updated_at": "2015-11-25 14:17:38",
+    "willpower": 17
+}
 ```
