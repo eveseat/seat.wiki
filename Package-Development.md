@@ -4,7 +4,11 @@ So, you want to write a SeAT package? Hopefully this guide helps you along the w
 This guide was written while writing the API package for SeAT [here](https://github.com/eveseat/api). I figured it would be best to try and capture the process as I am going through it to help in case I miss any important details.
 
 ## background notes
-I think its important to keep in mind a few things about how SeAT is put together. The most important being a brief description of what each core package offers, and how you can integrate with them. For a breakdown on what the core package provide, please refer the to breakdown [here](Core-Package-Breakdown).
+I think its important to keep in mind a few things about how SeAT is put together. The most important being a brief description of what each core package offers, and how you can integrate with them. For a breakdown on what the core packages provide, please refer the to breakdown [here](Core-Package-Breakdown).
+
+SeAT 1.x is written on [Laravel 5.1 LTS](http://laravel.com/docs/5.1). A **very** good thing to do would be to actually read the documentation top->bottom and get an idea of what is possible with the framework. SeAT core packages make heavy use of many of the features, based directly of what has been interpreted by this very documentation.
+
+If you really want to start contributing packages, but juts cant get your head around this whole Laravel thing, then I can suggest you have a look at this excellent free course material covering the basics of what you will encounter in the SeAT codebase. [https://laracasts.com/series/laravel-5-fundamentals](https://laracasts.com/series/laravel-5-fundamentals)
 
 ## getting started
 The very first thing to do is prepare the empty git repository on say Github, as well as the composer package itself. Clone a clean repo, and run `composer init`, answering any questions. Once that is done, edit the resultant `composer.json` and prepare the `autoload` block. SeAT core follows the [PSR-4](http://www.php-fig.org/psr/psr-4/) autoloading standard. I will suggest you do the same. For some more detailed composer info, refer to the docs [here](https://getcomposer.org/doc/01-basic-usage.md). For the API package, I am going to autoload **Seat\Api** from the `src` directory using PSR-4.
@@ -52,7 +56,11 @@ Route::group([
 });
 ```
 
+See the final product [here](https://github.com/eveseat/api/blob/master/src/Http/routes.php) for a more complete example.
+
 Next, I add some logic with a route to `/`, update the base frameworks `composer.json` to autoload the **Seat\Api** namespace from the directory where my package lives, run `composer dump-autoload` and add the service provider to the *eveseat/seat* repositories `app.php` providers array. Lastly, I add a method to the service provider to load the routes and call it form the `boot()` method in the generated stub.
+
+See the complete service provider [here](https://github.com/eveseat/api/blob/master/src/ApiServiceProvider.php)
 
 ```php
 /**
@@ -66,10 +74,29 @@ public function add_routes()
     }
 }
 ```
-As a final test, I check that my route is accessible from a booted SeAT app. :)
+As a final test, I check that my route is accessible from a booted SeAT app. :)  
+
+## routes - access control
+Obviously, some routes are not for everyones eyes. SeAT comes with middleware that can be used to filter out requests that may not be authorized for your route. As can be seen in the example below (from [here](https://github.com/eveseat/api/blob/master/src/Http/routes.php#L28)), we are filtering out requests to `api-admin` for only superusers.
+
+```php
+Route::group([
+        'namespace'  => 'Admin',
+        'middleware' => 'bouncer:superuser', // The ACL specification.
+        'prefix'     => 'api-admin'
+    ], function () {
+        Route::get('/', [
+            'as'   => 'api-admin.list',
+            'uses' => 'ApiAdminController@listTokens']);
+    });
+```
+
+I suggest you have a look at the `eveseat/web` packages routes definitions for more examples on how the middlewares are used. [https://github.com/eveseat/web/tree/master/src/Http/Routes](https://github.com/eveseat/web/tree/master/src/Http/Routes)
 
 ## middleware
 To auth our API requests, we are going to go with token based authentication for now. We want users to present us with a `X-Token` header (from a valid allowed src IP address) before they may proceed with their request. To do this, we will filter requests using middleware. Thankfully, again, Laravel comes with a command to stub us some empty middleware. Run `php artisan make:middleware ApiToken` and copy it to your projects `Middleware` folder. Next we should register the middleware in our service provider. I do this by adding a method and calling it in `boot()`.
+
+See the complete middleware [here](https://github.com/eveseat/api/blob/master/src/Http/Middleware/ApiToken.php)
 
 ```php
 /**
@@ -86,3 +113,35 @@ public function add_middleware($router)
 
 }
 ```
+
+## views
+Although almost all of our interfacing with this package will be via the json api endpoints, we need to add a few routes that will give an administrator the ability to generate API tokens, as well as view logs etc. As mentioned, this will be for an administrator, so we will re-use the ACL features provided by the `eveseat/web` package to ensure that only admins an access our api-admin routes.  
+Views live in `resources/views` and are bootstrapped to the `api` namespace in the service provider. See the service provider [here](https://github.com/eveseat/api/blob/master/src/ApiServiceProvider.php) for an example.
+
+Note how we are re-using views that exist in the `web` namespace. All we have to do is extend one of the [grids](https://github.com/eveseat/web/tree/master/src/resources/views/layouts/grids) like [here](https://github.com/eveseat/api/blob/master/src/resources/views/list.blade.php#L1) and start without our blade template.
+
+## views - sidebar menu
+Integrating with the sidebar is also really easy. All you have to do is create a config file, bootstrap it in the service provider and viola. The config file itself has a set structure for the `web` package to interpret and can be seen [here](https://github.com/eveseat/api/blob/master/src/Config/package.sidebar.php).
+
+```php
+return [
+    'api' => [
+        'permission'    => 'Superuser',
+        'name'          => 'Api Tokens',
+        'icon'          => 'fa-exchange',
+        'route_segment' => 'api-admin',
+        'entries'       => [
+            [   // Manage API Tokens
+                'name'  => 'Manage',
+                'icon'  => 'fa-key',
+                'route' => 'api-admin.list'
+            ]
+        ]
+    ]
+];
+```
+
+The format is generally an array, whereby the first key is the name of your package (`api` in this case). Thereafter you can specify the main entry, and any sub entries you want to add. The `route` key should refer to the named route. The sidebar loader will resolve the route itself for you. If you have any permissions requirements for your package, the `permission` key can be used together with a required SeAT permission to render the view.
+
+## database
+For our API package, we have a database requirement. We need to store api tokens and the ip address that is allowed to use them. We are also going to store an access log (based on the config setting). We create migrations and models just like you would for a base Laravel 5.1 application. The only thing to remember is that your migrations for your package must be published (and specified in your service provider).
