@@ -5,10 +5,10 @@
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
 
-## SeAT Updater Backend
+## SeAT API Updater Backend
 * [[Job Queue Flow|Job-Queue-Flow]]
-* [[Development Guide|Development-Guide]]
 
 ## Developing for SeAT
+* [[General Development Guide|General-Development-Guide]]
 * [[Core Package Breakdown|Core-Package-Breakdown]]
 * [[Package Development|Package-Development]]
