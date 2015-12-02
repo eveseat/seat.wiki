@@ -1,3 +1,4 @@
+![SeAT](http://i.imgur.com/aPPOxSK.png)
 ## introduction
 SeAT requires email to be setup to allow for things like password reminders and notifications to be sent. This guide will attempt to describe how to go about setting up your email using the [mailgun](https://www.mailgun.com/) service. Though mailgun is a commercial service, you get to send 10k emails for free per month. It also provides epic stats for you to track emails with etc.
 
