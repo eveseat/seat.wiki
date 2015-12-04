@@ -13,6 +13,10 @@ This repository contains all of the SeAT console applications. Console apps are 
 Namespace: **Seat\Eveapi**  
 This repository is the heart of the EVE API update logic. It is responsible for doing the **actual** update work, pulling the EVE API XML documents, parsing them and storing the resultant data in the database. Most of the date models live in this repository
 
+* **eveseat/notifications** [link](https://github.com/eveseat/notifications)  
+Namespace: **Seat\Notifications**  
+This repository contains a set of scheduled jobs that perform notifications type tasks. A notification can be something as simple as an alert about a corporation member that has been inactive for a period of time.
+
 * **eveseat/web** [link](https://github.com/eveseat/eveapi)  
 Namespace: **Seat\Eveapi**  
 This repository contains the web interface for SeAT. It contains by far the most complex [service provider](https://github.com/eveseat/web/blob/master/src/WebServiceProvider.php) and will undoubtedly become the prime example/reference when developing packages for SeAT. This package is also the only one that has a permissions / ACL concept. Refer the to the permissions wiki document for more information.
