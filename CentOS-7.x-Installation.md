@@ -396,4 +396,4 @@ wildcard NameVirtualHosts and _default_ servers:
 Syntax OK
 ```
 
-Thats it! SeAT should now be available at http://your-domain-or-ip/seat
+Thats it! SeAT should now be available at http://your-domain-or-ip/
