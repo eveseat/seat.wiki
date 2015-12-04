@@ -120,7 +120,7 @@ SeAT is written in PHP, and therefore we need to install the PHP interpreter. We
 
 So, install the required packages with:
 ```bash
-apt-get install apache2 php5 php5-cli php5-mcrypt php5-intl php5-mysql -y
+apt-get install apache2 php5 php5-cli php5-mcrypt php5-intl php5-mysql php5-curl -y
 ```
 Successful installation should end with something like the below:
 ```
