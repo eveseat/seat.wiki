@@ -11,6 +11,11 @@ The word *dangerous* is there for a reason. These scripts assume the server is a
 curl -O https://raw.githubusercontent.com/eveseat/scripts/master/install/centos-6-x.sh && bash centos-6-x.sh
 ```
 
+* CentOS 7.x
+```bash
+curl -O https://raw.githubusercontent.com/eveseat/scripts/master/install/centos-7-x.sh && bash centos-7-x.sh
+```
+
 * Ubuntu 14.04.x
 ```bash
 curl -O https://raw.githubusercontent.com/eveseat/scripts/master/install/ubuntu-14-04-x.sh && bash ubuntu-14-04-x.sh
