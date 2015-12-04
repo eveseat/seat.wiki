@@ -56,15 +56,9 @@ yum install -y mariadb-server
 You should see output similar to the following:
 ```
 [... snip ...]
---> Running transaction check
----> Package mariadb-server.x86_64 1:5.5.41-2.el7_0 will be installed
---> Processing Dependency: mariadb(x86-64) = 1:5.5.41-2.el7_0 for package: 1:mariadb-server-5.5.41-2.el7_0.x86_64
---> Processing Dependency: perl-DBI for package: 1:mariadb-server-5.5.41-2.el7_0.x86_64
---> Processing Dependency: perl-DBD-MySQL for package: 1:mariadb-server-5.5.41-2.el7_0.x86_64
---> Processing Dependency: perl(Data::Dumper) for package: 1:mariadb-server-5.5.41-2.el7_0.x86_64
-[... snip ...]
 Installed:
-  mariadb-server.x86_64 1:5.5.41-2.el7_0
+  mariadb-server.x86_64 1:5.5.44-1.el7_1
+[... snip ...]
 ```
 
 With the database server installed, lets start it and configure it to automatically start up the next time out server boots up:
@@ -136,7 +130,7 @@ mysql -uroot -p
 This will prompt you for a password. Use the password you configured for the `root` account when we ran `mysql_secure_installation`. This will most probably be the last time you need to use this password :) If the password was correct, you should see a prompt similar to the one below:
 ```
 [...]
-mysql>
+MariaDB [(none)]>
 ```
 Lets run the command to create the SeAT database:
 ```
@@ -173,8 +167,11 @@ You may be asked if you want to accept some GPG keys for package verification he
 [... snip ...]
 
 Installed:
-  httpd.x86_64 0:2.4.6-19.el7.centos        php.x86_64 0:5.4.16-23.el7_0.3              php-cli.x86_64 0:5.4.16-23.el7_0.3      php-mbstring.x86_64 0:5.4.16-23.el7_0.3      php-mcrypt.x86_64 0:5.4.16-2.el7
-  php-mysql.x86_64 0:5.4.16-23.el7_0.3      php-process.x86_64 0:5.4.16-23.el7_0.3
+  httpd.x86_64 0:2.4.6-31.el7.centos.1        php.x86_64 0:5.5.30-1.el7.remi
+  php-cli.x86_64 0:5.5.30-1.el7.remi          php-intl.x86_64 0:5.5.30-1.el7.remi
+  php-mbstring.x86_64 0:5.5.30-1.el7.remi     php-mcrypt.x86_64 0:5.5.30-1.el7.remi
+  php-mysqlnd.x86_64 0:5.5.30-1.el7.remi      php-process.x86_64 0:5.5.30-1.el7.remi
+  php-xml.x86_64 0:5.5.30-1.el7.remi
 ```
 Now, we can start apache and configure it automatically start the next time the server boots up:
 ```
@@ -226,7 +223,7 @@ cd /var/www
 Next, we will download SeAT using `composer` and save it to the `seat` directory.  
 **NOTE** This can take some time, Composer does a ton of magic here :+1: (like recursively resolving all dependencies :O)
 ```
-composer create-project eveseat/seat seat
+composer create-project eveseat/seat seat --keep-vcs --prefer-source
 ```
 Successful installation should end with something like:
 ```
