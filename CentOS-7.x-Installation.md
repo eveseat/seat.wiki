@@ -227,9 +227,8 @@ composer create-project eveseat/seat seat --keep-vcs --prefer-source
 ```
 Successful installation should end with something like:
 ```
-Do you want to remove the existing VCS (.git, .svn..) history? [Y,n]? y
 > php artisan key:generate
-Application key [mkzxy4ubHOPVQ05LwyFK2ii0vPxvVMMj] set successfully.
+Application key [s8YzfjB3bBowhZERDl9LxdG7DrgIbrZE] set successfully.
 ```
 
 ### seat permissions
@@ -384,13 +383,5 @@ With our config file created, we need to restart apache to read the new file:
 apachectl restart
 ```
 That should be it from a configuration perspective. We can confirm that everything is configured correctly by running:
-```
-[root@seat conf.d]# apachectl -t -D DUMP_VHOSTS
-httpd: Could not reliably determine the server's fully qualified domain name, using seat.localdomain for ServerName
-VirtualHost configuration:
-wildcard NameVirtualHosts and _default_ servers:
-*:80                   seat.local (/etc/httpd/conf.d/seat.local.conf:1)
-Syntax OK
-```
 
 Thats it! SeAT should now be available at http://your-domain-or-ip/
