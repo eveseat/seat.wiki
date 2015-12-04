@@ -300,7 +300,7 @@ yum install supervisor -y
 systemctl enable supervisord.service
 ```
 
-We now have to configure the actual workers that supervisord will manage. We do this by adding a new configuration file to `/etc/supervisor/conf.d/` called `seat.ini` Note that the number of workers that we want to start is set by the `numprocs` settings:
+We now have to configure the actual workers that supervisord will manage. We do this by adding a new configuration file to `/etc/supervisord.d/` called `seat.ini` Note that the number of workers that we want to start is set by the `numprocs` settings:
 ```
 [program:seat]
 command=/usr/bin/php /var/www/seat/artisan queue:listen --queue=high,medium,low,default --tries 10 --timeout=3600
@@ -349,13 +349,9 @@ If you are not going to use virtual hosting, the easiest to get going will proba
 #### virtual host setup
 Getting the virtual host setup is as simple as creating a new configuration file (I usually call it the `sites-domain.conf`), and modifying it to match your setup. Everywhere you see `seat.local` as the hostname in the below examples it needs to be substituted to your actual domain.
 
-Lets prepare some directories. We create the directory `/var/www/html/seat.local` with:
+We symlink the SeAT public directory with:
 ```
-mkdir /var/www/html/seat.local
-```
-Next we symlink the SeAT public directory there with:
-```
-ln -s /var/www/seat/public /var/www/html/seat.local/seat
+ln -s /var/www/seat/public /var/www/html/seat.local
 ```
 
 Next, we have to configure Apache itself to know about the directories and stuff SeAT needs. We need to create that `sites-domain.conf` file I mentioned. This file should live in `/etc/httpd/conf.d`, so lets change directories there:
