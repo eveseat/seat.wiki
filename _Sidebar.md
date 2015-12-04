@@ -1,6 +1,7 @@
 ## Guides
 * [[Generic Quick Installation|Quick-Installation]]
 * [[CentOS 6.x Installation|CentOS-6.x-Installation]]
+* [[CentOS 7.x-Installation|CentOS-7.x-Installation]]
 * [[Ubuntu 14.04.x Installation|Ubuntu-14.04.x-Installation]]
 
 ### Email
