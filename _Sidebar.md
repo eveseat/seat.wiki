@@ -9,7 +9,7 @@
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
 
-## SeAT API Updater Backend
+## EVE API Updater
 * [[Job Queue Flow|Job-Queue-Flow]]
 
 ## Developing for SeAT
