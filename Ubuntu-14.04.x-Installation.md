@@ -118,7 +118,14 @@ In the example above, we have effectively declared that SeAT will be using the d
 ### php & apache
 SeAT is written in PHP, and therefore we need to install the PHP interpreter. We also need to install a web server that will allow us to server the web front end that comes with SeAT.
 
-So, install the required packages with:
+Ubuntu 14.04.x ships with PHP `5.5.9-1ubuntu4.14` which has a known bug with late static binding. For this reason, we include a ppa that will allow us to get PHP 5.6 installed, and therefore rid of the bug. Do this with:
+
+```
+add-apt-repository ppa:ondrej/php5-5.6 -y
+apt-get update
+```
+
+Next, install the required packages with:
 ```bash
 apt-get install apache2 php5 php5-cli php5-mcrypt php5-intl php5-mysql php5-curl -y
 ```
