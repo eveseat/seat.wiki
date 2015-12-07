@@ -280,24 +280,23 @@ Next, we have to configure Apache itself to know about the directories and stuff
 Now, create the conf file. In my case, the domain is `seat.local`, so I will call it `seat.local.conf`. Add the following contents to that file:
 ```
 <VirtualHost *:80>
-    ServerAdmin webmaster@your.domain
-    DocumentRoot "/var/www/html/seat.local"
+    ServerAdmin webmaster@seat.local
+    DocumentRoot "/var/www/seat/public"
     ServerName seat.local
     ServerAlias www.seat.local
     ErrorLog /var/log/apache2/seat.local-error.log
     CustomLog /var/log/apache2/seat.local-access.log combined
-    <Directory "/var/www/html/seat.local">
+    <Directory "/var/www/seat/public">
         AllowOverride All
         Order allow,deny
         Allow from all
     </Directory>
 </VirtualHost>
 ```
-With our config file created, we need to symlink the public directory ti the DocumentRoot. We also need to symlink our new available site to one that is actually enabled. Do that with the 2 commands below:
 
-```bash
-ln -s /var/www/seat/public /var/www/html/seat.local
-ln -s /etc/apache2/sites-available/100-seat.local.conf /etc/apache2/sites-enabled/
+Now, we need to enable our virtual host with this command
+```
+sudo a2ensite seat.local
 ```
 
 Considering we need to use mod_rewrite to get our URL's to display correctly, we can quickly enable that by running the below:
