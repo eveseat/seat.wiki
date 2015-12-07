@@ -3,6 +3,11 @@
 
 Please refer to the index on the side for installation instructions, documentation about SeAT internals and or development guidelines!
 
+## one line upgrader
+```bash
+curl -O https://raw.githubusercontent.com/eveseat/scripts/master/upgrade/upgrade-seat.sh && upgrade-seat.sh
+```
+
 ## dangerous one line installers!
 The word *dangerous* is there for a reason. These scripts assume the server is a fresh install of the base OS. Read the source first Luke!
 
