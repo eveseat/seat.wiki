@@ -183,7 +183,7 @@ SeAT is written in PHP, and therefore we need to install the PHP interpreter. We
 
 So, install the required packages with:
 ```
-yum install -y httpd php php-mysql php-cli php-mcrypt php-process php-mbstring php-intl php-dom
+yum install -y httpd php php-mysql php-cli php-mcrypt php-process php-mbstring php-intl php-dom php-gd
 ```
 You may be asked if you want to accept some GPG keys for package verification here. Just say [Y]. Successful installation should end with something like the below:
 ```
