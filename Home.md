@@ -5,7 +5,7 @@ Please refer to the index on the side for installation instructions, documentati
 
 ## one line upgrader
 ```bash
-curl -O https://raw.githubusercontent.com/eveseat/scripts/master/upgrade/upgrade-seat.sh && upgrade-seat.sh
+curl -O https://raw.githubusercontent.com/eveseat/scripts/master/upgrade/upgrade-seat.sh && bash upgrade-seat.sh
 ```
 
 ## dangerous one line installers!
