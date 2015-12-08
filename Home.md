@@ -3,6 +3,9 @@
 
 Please refer to the index on the side for installation instructions, documentation about SeAT internals and or development guidelines!
 
+# Version 1 Release checklist
+[[v1 Release Checklist|v1-Release-Checklist]]
+
 ## one line upgrader
 ```bash
 curl -O https://raw.githubusercontent.com/eveseat/scripts/master/upgrade/upgrade-seat.sh && bash upgrade-seat.sh
