@@ -10,3 +10,4 @@ The below lists a few things that need to be done before v1 is *officially* rele
 * Think of a few more elements to add to the dashboard.
 * Check which of the corporation pages can be easily added that are not yet complete.
 * Complete the language files and add a setting in the user profile to change locale. Lots of these lang files will probably be compressed into larger language definition files.
+* Add identifier setting that can be used to compile the eveapi user agent, as well as be used to ID the SeAT instance in two factor authentication apps.
