@@ -1,7 +1,7 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 The below lists a few things that need to be done before v1 is *officially* released into the wild.
 
-* Complete the key ownership transfer page.
+* ~~Complete the key ownership transfer page.~~
 * Add ability for the eveapi updater to detect when the API is down. This status should be reflected in the webui somewhere.
 * Handle the case where error 135 can be thrown for contract updates in the eveapi package.
 * Add links to external services like zkb, evewho etc in character views.
