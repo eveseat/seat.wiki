@@ -4,6 +4,8 @@
 * [[CentOS 7.x-Installation|CentOS-7.x-Installation]]
 * [[Ubuntu 14.04.x Installation|Ubuntu-14.04.x-Installation]]
 
+* [[Upgrading SeAT|Upgrading-SeAT]]
+
 #### Email
 * [[Setup using Mailgun|Mailgun-Email-Setup]]
 
