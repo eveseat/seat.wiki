@@ -1,0 +1,2 @@
+![SeAT](http://i.imgur.com/aPPOxSK.png)
+This guide attempts to document the SeAT upgrade procedure. As with anything, it is a **very** good idea to have backups ready before attempting any upgrades. In the case of SeAT, the most important component that needs to be backed up is the SeAT database. In short, something as simple as `mysqldump -uroot -p seat > backup.sql` should be perfectly fine. Should something go wrong, then you can simply re-install SeAT, restore the database and you should be good to go.
