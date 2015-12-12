@@ -6,7 +6,7 @@ The below lists a few things that need to be done before v1 is *officially* rele
 * Handle the case where error 135 can be thrown for contract updates in the eveapi package.
 * Add links to external services like zkb, evewho etc in character views.
 * Document all the new configuration options that the packages allow, such as disabled workers, local SDE update definitions etc.
-* Write an upgrading document that follows the scripts logic in the scripts repository
+* ~~Write an upgrading document that follows the scripts logic in the scripts repository~~
 * Think of a few more elements to add to the dashboard.
 * Check which of the corporation pages can be easily added that are not yet complete.
 * Complete the language files and add a setting in the user profile to change locale. Lots of these lang files will probably be compressed into larger language definition files.
