@@ -12,6 +12,7 @@
 * [[Configuration Overview|Configuration-Overview]]
 * [[Api Configuration|Api-Configuration]]
 * [[Console Configuration|Console-Configuration]]
+* [[Eveapi Configuration|Eveapi-Configuration]]
 
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
