@@ -9,7 +9,7 @@
 return [
 
     'pheal'            => [
-        'user-agent' => 'Testing SeAT 1.0 (harro foxfour!)',
+        'user_agent' => 'Testing SeAT 1.0 (harro foxfour!)',
         'cache_path' => storage_path() . '/app/pheal/',
         'log_file'   => storage_path('logs/pheal.log')
     ],
@@ -40,5 +40,5 @@ return [
 ```
 
 #### Options 
-* *log_requests*  
-Specify whether requests to the SeAT API should be logged.
+* *pheal.user_agent*  
+Specify the HTTP User-Agent string that is sent to the CCP EVE XMLAPI Server
