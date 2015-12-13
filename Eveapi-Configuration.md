@@ -50,4 +50,37 @@ Specify the path to use for the Pheal XML cache. This cache is used to write the
 Specify the log file to write Pheal access and error logs to.
 
 * *cache_keys.down*  
-The key to use when referring to the EVE API Down status
+The cache key to use when referring to the EVE API Down status
+
+* *cache_keys.down_until*  
+The cache key to use when updating the down until time for the EVE API.
+
+* *cache_keys.api_error_count*  
+The cache key to use when counting the number of eve api errors that have occurred.
+
+* *cache_keys.connection_error_count*  
+The cache key to use when counting the number of connection errors that have occurred.
+
+* *limits.eveapi_errors*  
+The maximum number of EVE API errors that may occur before the EVE API will be considered down for a while.
+
+* *limits.connection_errors*  
+The maximum number of connections errors that may occur to the EVE API before it will be considered down for a while.
+
+* *disabled_workers.api*  
+An array of `Seat\Eveapi\Api\Api` worker classes that should not be run.
+
+* *disabled_workers.character*  
+An array of `Seat\Eveapi\Api\Character` worker classes that should not be run.
+
+* *disabled_workers.corporation*  
+An array of `Seat\Eveapi\Api\Corporation` worker classes that should not be run.
+
+* *disabled_workers.eve*  
+An array of `Seat\Eveapi\Api\Eve` worker classes that should not be run.
+
+* *disabled_workers.map*  
+An array of `Seat\Eveapi\Api\Map` worker classes that should not be run.
+
+* *disabled_workers.server*  
+An array of `Seat\Eveapi\Api\Server` worker classes that should not be run.
