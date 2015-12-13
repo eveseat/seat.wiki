@@ -5,7 +5,7 @@ The below lists a few things that need to be done before v1 is *officially* rele
 * ~~Add ability for the eveapi updater to detect when the API is down. This status should be reflected in the webui somewhere.~~
 * ~~Handle the case where error 135 can be thrown for contract updates in the eveapi package.~~
 * ~~Add links to external services like zkb, evewho etc in character views.~~
-* Document all the new configuration options that the packages allow, such as disabled workers, local SDE update definitions etc.
+* ~~Document all the new configuration options that the packages allow, such as disabled workers, local SDE update definitions etc.~~
 * ~~Write an upgrading document that follows the scripts logic in the scripts repository~~
 * Think of a few more elements to add to the dashboard.
 * Check which of the corporation pages can be easily added that are not yet complete.
