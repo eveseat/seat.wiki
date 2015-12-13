@@ -2,7 +2,7 @@
 **Package**: eveseat/api  
 **Config**: [here](https://github.com/eveseat/api/tree/master/src/Config)
 
-### `api.config.php`
+### File: `api.config.php`
 
 Defaults:
 ```php
