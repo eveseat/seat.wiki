@@ -10,6 +10,7 @@
 
 ## Configuration
 * [[Configuration Overview|Configuration-Overview]]
+* [[Api Configuration|Api-Configuration]]
 
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
