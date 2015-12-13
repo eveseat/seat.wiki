@@ -4,7 +4,6 @@
 
 ### File: `api.config.php`
 
-Defaults:
 ```php
 
 return [
