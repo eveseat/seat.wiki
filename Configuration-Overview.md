@@ -15,6 +15,8 @@ To start, create the file `web.config.php` inside the `config` folder. Next, we 
 ```php
 <?php
 
+// File: config/web.config.php
+
 return [
     'max_access_mask' => 123456
 ];
