@@ -9,7 +9,6 @@
 return [
 
     'pheal'            => [
-        'user_agent' => 'Testing SeAT 1.0 (harro foxfour!)',
         'cache_path' => storage_path() . '/app/pheal/',
         'log_file'   => storage_path('logs/pheal.log')
     ],
@@ -40,9 +39,6 @@ return [
 ```
 
 #### Options 
-* *pheal.user_agent*  
-Specify the HTTP User-Agent string that is sent to the CCP EVE XMLAPI Server.
-
 * *pheal.cache_path*  
 Specify the path to use for the Pheal XML cache. This cache is used to write the downloaded XML files for later retrieval if the cached_until timers have not yet expired.
 
