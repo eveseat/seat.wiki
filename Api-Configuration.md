@@ -11,6 +11,6 @@ return [
 ];
 ```
 
-### log_requests
-
+#### Options 
+* log_requests  
 Specify whether requests to the SeAT API should be logged.
