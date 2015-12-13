@@ -13,6 +13,7 @@
 * [[Api Configuration|Api-Configuration]]
 * [[Console Configuration|Console-Configuration]]
 * [[Eveapi Configuration|Eveapi-Configuration]]
+* [[Notifications Configuration|Notifications-Configuration]]
 
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
