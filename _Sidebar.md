@@ -8,7 +8,7 @@
 #### Email
 * [[Setup using Mailgun|Mailgun-Email-Setup]]
 
-## Configuration
+## Package Configurations
 * [[Configuration Overview|Configuration-Overview]]
 * [[Api Configuration|Api-Configuration]]
 * [[Console Configuration|Console-Configuration]]
