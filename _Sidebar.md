@@ -1,4 +1,4 @@
-## Guides
+## Setup Guides
 * [[Generic Quick Installation|Quick-Installation]]
 * [[CentOS 6.x Installation|CentOS-6.x-Installation]]
 * [[CentOS 7.x-Installation|CentOS-7.x-Installation]]
@@ -7,6 +7,9 @@
 
 #### Email
 * [[Setup using Mailgun|Mailgun-Email-Setup]]
+
+## Configuration
+* [[Configuration Overview|Configuration-Overview]]
 
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
