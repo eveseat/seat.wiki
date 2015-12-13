@@ -41,4 +41,13 @@ return [
 
 #### Options 
 * *pheal.user_agent*  
-Specify the HTTP User-Agent string that is sent to the CCP EVE XMLAPI Server
+Specify the HTTP User-Agent string that is sent to the CCP EVE XMLAPI Server.
+
+* *pheal.cache_path*  
+Specify the path to use for the Pheal XML cache. This cache is used to write the downloaded XML files for later retrieval if the cached_until timers have not yet expired.
+
+* *pheal.log_file*  
+Specify the log file to write Pheal access and error logs to.
+
+* *cache_keys.down*  
+The key to use when referring to the EVE API Down status
