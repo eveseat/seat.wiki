@@ -67,6 +67,8 @@ The maximum number of EVE API errors that may occur before the EVE API will be c
 * *limits.connection_errors*  
 The maximum number of connections errors that may occur to the EVE API before it will be considered down for a while.
 
+For a reference of which workers are available for the next `disabled_workers` section, see the definition [here](https://github.com/eveseat/eveapi/blob/master/src/Config/eveapi.workers.php)
+
 * *disabled_workers.api*  
 An array of `Seat\Eveapi\Api\Api` worker classes that should not be run.
 
