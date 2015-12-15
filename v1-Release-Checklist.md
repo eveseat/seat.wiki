@@ -16,3 +16,4 @@ The below lists a few things that need to be done before v1 is *officially* rele
 * Add mail timeline
 * Finish the change password and login history features.
 * Update the SDE to include ramActivities table
+* Make a pass to ensure that the number() method is used for numbers across the site
