@@ -17,6 +17,9 @@
 * [[Web Configuration|Web-Configuration]]
 * [[Service Configuration|Service-Configuration]]
 
+### Other configurations
+* [[SDE Version Override|SDE-Version-Override]]
+
 ## Integration
 * [[SeAT API Reference|SeAT-API-Reference]]
 
