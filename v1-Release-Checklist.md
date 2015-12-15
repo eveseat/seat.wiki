@@ -14,6 +14,6 @@ The below lists a few things that need to be done before v1 is *officially* rele
 * Attempt writing some data migration scripts to get things like wallet transactions from 0x installs to 1x installs.
 * ~~Add mail reading views~~
 * ~~Add mail timeline~~
-* Finish the change password and login history features.
+* ~~Finish the change password and login history features.~~
 * ~~Update the SDE to include ramActivities table~~
 * Make a pass to ensure that the `number()` method is used for numbers across the site
