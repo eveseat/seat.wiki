@@ -306,6 +306,9 @@ php artisan db:seed --class=Seat\\Services\\database\\seeds\\NotificationTypesSe
 php artisan db:seed --class=Seat\\Services\\database\\seeds\\ScheduleSeeder
 ```
 ```
+php artisan eve:update-sde -n
+```
+```
 php artisan seat:admin:reset
 ```
 
