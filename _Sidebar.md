@@ -1,3 +1,6 @@
+## Contact
+* [[Contact Information|Contact-Information]]
+
 ## Setup Guides
 * [[Generic Quick Installation|Quick-Installation]]
 * [[CentOS 6.x Installation|CentOS-6.x-Installation]]
