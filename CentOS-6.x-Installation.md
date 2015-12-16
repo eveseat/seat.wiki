@@ -302,7 +302,8 @@ php artisan vendor:publish --force
 php artisan migrate
 ```
 ```
-php artisan db:seed
+php artisan db:seed --class=Seat\\Services\\database\\seeds\\NotificationTypesSeeder
+php artisan db:seed --class=Seat\\Services\\database\\seeds\\ScheduleSeeder
 ```
 ```
 php artisan seat:admin:reset
