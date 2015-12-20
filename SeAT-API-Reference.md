@@ -78,27 +78,28 @@ All methods below have the requests and responses sampled using [httpie](https:/
 * **Character Information**
  1. [Assets](#character-assets)
  2. [Contacts](#character-contacts)
- 3. [Character Info](#character-info)
- 4. [Industry](#character-industry)
- 5. [Killmails](#character-killmails)
- 6. [Market Orders](#character-market-orders)
- 7. [Contracts](#character-contracts)
- 8. [Character Sheet](#character-sheet)
- 9. [Skills](#character-skills)
- 10. [Skill In Training](#character-skill-in-training)
- 11. [Skill Queue](#character-skill-queue)
- 12. [Wallet Journal](#character-wallet-journal)
- 13. [Wallet Transactions](#character-wallet-transactions)
- 14. [Employment History](#character-employment-history)
- 15. [Implants](#character-implants)
- 16. [Jump Clones](#character-jump-clones)
- 17. [Account Info](#character-account-info)
- 18. [Mail](#character-mail)
- 19. [Notifications](#character-notifications)
- 20. [Planetary Interaction](#character-planetary-interaction)
- 21. [Standings](#character-standings)
- 22. [Research](#character-research)
- 23. [Calendar Events](#character-calendar-events)
+ 3. [Channels](#character-channels)
+ 4. [Character Info](#character-info)
+ 5. [Industry](#character-industry)
+ 6. [Killmails](#character-killmails)
+ 7. [Market Orders](#character-market-orders)
+ 8. [Contracts](#character-contracts)
+ 9. [Character Sheet](#character-sheet)
+ 10. [Skills](#character-skills)
+ 11. [Skill In Training](#character-skill-in-training)
+ 12. [Skill Queue](#character-skill-queue)
+ 13. [Wallet Journal](#character-wallet-journal)
+ 14. [Wallet Transactions](#character-wallet-transactions)
+ 15. [Employment History](#character-employment-history)
+ 16. [Implants](#character-implants)
+ 17. [Jump Clones](#character-jump-clones)
+ 18. [Account Info](#character-account-info)
+ 19. [Mail](#character-mail)
+ 20. [Notifications](#character-notifications)
+ 21. [Planetary Interaction](#character-planetary-interaction)
+ 22. [Standings](#character-standings)
+ 23. [Research](#character-research)
+ 24. [Calendar Events](#character-calendar-events)
 
 * **Corporation Information**
  1. [Assets](#corporation-assets)
@@ -586,6 +587,52 @@ http get http://localhost:8000/api/v1/character/assets/123456 Accept:application
         "updated_at": "2015-11-21 15:17:48",
         "useBasePrice": 0,
         "volume": 28100
+    }
+]
+```
+
+### Character Channels
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/channels/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters chat channels.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/channels/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "channelID": -123456,
+        "characterID": 123456,
+        "created_at": "2015-11-21 14:23:23",
+        "info": {
+            "channelID": -123456,
+            "comparisonKey": "abc-chan",
+            "created_at": "2015-11-21 14:23:23",
+            "displayName": "ABC Chan",
+            "hasPassword": 0,
+            "motd": "Some MoTD",
+            "ownerID": 123456,
+            "ownerName": "ABC",
+            "updated_at": "2015-12-18 21:41:40"
+        },
+        "members": [
+            {
+                "accessorID": 123456,
+                "accessorName": "ABC",
+                "channelID": -123456,
+                "created_at": "2015-11-21 14:23:23",
+                "id": 5,
+                "reason": null,
+                "role": "allowed",
+                "untilWhen": null,
+                "updated_at": "2015-11-21 14:23:23"
+            }
+        ],
+        "updated_at": "2015-11-21 14:23:23"
     }
 ]
 ```
