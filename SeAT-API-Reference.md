@@ -77,47 +77,49 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 * **Character Information**
  1. [Assets](#character-assets)
- 2. [Contacts](#character-contacts)
- 3. [Channels](#character-channels)
- 4. [Character Info](#character-info)
- 5. [Industry](#character-industry)
- 6. [Killmails](#character-killmails)
- 7. [Market Orders](#character-market-orders)
- 8. [Contracts](#character-contracts)
- 9. [Character Sheet](#character-sheet)
- 10. [Skills](#character-skills)
- 11. [Skill In Training](#character-skill-in-training)
- 12. [Skill Queue](#character-skill-queue)
- 13. [Wallet Journal](#character-wallet-journal)
- 14. [Wallet Transactions](#character-wallet-transactions)
- 15. [Employment History](#character-employment-history)
- 16. [Implants](#character-implants)
- 17. [Jump Clones](#character-jump-clones)
- 18. [Account Info](#character-account-info)
- 19. [Mail](#character-mail)
- 20. [Notifications](#character-notifications)
- 21. [Planetary Interaction](#character-planetary-interaction)
- 22. [Standings](#character-standings)
- 23. [Research](#character-research)
- 24. [Calendar Events](#character-calendar-events)
+ 2. [Bookmarks](#character-bookmarks)
+ 3. [Contacts](#character-contacts)
+ 4. [Channels](#character-channels)
+ 5. [Character Info](#character-info)
+ 6. [Industry](#character-industry)
+ 7. [Killmails](#character-killmails)
+ 8. [Market Orders](#character-market-orders)
+ 9. [Contracts](#character-contracts)
+ 10. [Character Sheet](#character-sheet)
+ 11. [Skills](#character-skills)
+ 12. [Skill In Training](#character-skill-in-training)
+ 13. [Skill Queue](#character-skill-queue)
+ 14. [Wallet Journal](#character-wallet-journal)
+ 15. [Wallet Transactions](#character-wallet-transactions)
+ 16. [Employment History](#character-employment-history)
+ 17. [Implants](#character-implants)
+ 18. [Jump Clones](#character-jump-clones)
+ 19. [Account Info](#character-account-info)
+ 20. [Mail](#character-mail)
+ 21. [Notifications](#character-notifications)
+ 22. [Planetary Interaction](#character-planetary-interaction)
+ 23. [Standings](#character-standings)
+ 24. [Research](#character-research)
+ 25. [Calendar Events](#character-calendar-events)
 
 * **Corporation Information**
  1. [Assets](#corporation-assets)
- 2. [Contacts](#corporation-contacts)
- 3. [Contracts](#corporation-contracts)
- 4. [Divisions](#corporation-divisions)
- 5. [Industry](#corporation-industry)
- 6. [Killmails](#corporation-killmails)
- 7. [Market Orders](#corporation-market-orders)
- 8. [Member Security](#corporation-member-security)
- 9. [Member Security Logs](#corporation-member-security-logs)
- 10. [Member Security Titles](#corporation-member-security-titles)
- 11. [Member Tracking](#corporation-member-tracking)
- 12. [Corporation Sheet](#corporation-sheet)
- 13. [Standings](#corporation-standings)
- 14. [Wallet Divisions](#corporation-wallet-divisions)
- 15. [Wallet Journal](#corporation-wallet-journal)
- 16. [Wallet Transactions](#corporation-wallet-transactions)
+ 2. [Bookmarks(#corporation-bookmarks)
+ 3. [Contacts](#corporation-contacts)
+ 4. [Contracts](#corporation-contracts)
+ 5. [Divisions](#corporation-divisions)
+ 6. [Industry](#corporation-industry)
+ 7. [Killmails](#corporation-killmails)
+ 8. [Market Orders](#corporation-market-orders)
+ 9. [Member Security](#corporation-member-security)
+ 10. [Member Security Logs](#corporation-member-security-logs)
+ 11. [Member Security Titles](#corporation-member-security-titles)
+ 12. [Member Tracking](#corporation-member-tracking)
+ 13. [Corporation Sheet](#corporation-sheet)
+ 14. [Standings](#corporation-standings)
+ 15. [Wallet Divisions](#corporation-wallet-divisions)
+ 16. [Wallet Journal](#corporation-wallet-journal)
+ 17. [Wallet Transactions](#corporation-wallet-transactions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -587,6 +589,43 @@ http get http://localhost:8000/api/v1/character/assets/123456 Accept:application
         "updated_at": "2015-11-21 15:17:48",
         "useBasePrice": 0,
         "volume": 28100
+    }
+]
+```
+
+### Character Bookmarks
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/character/bookmarks/{character_id}`
+ * Parameters: 
+  1. *character_id* - The characterID for the query
+ * Description: *Get a characters bookmarks.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/character/bookmarks/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "bookmarkID": 123456,
+        "characterID": 123456,
+        "created": "2012-12-28 22:22:29",
+        "created_at": "2015-12-18 20:59:33",
+        "creatorID": 123456,
+        "folderID": 0,
+        "folderName": "",
+        "id": 5,
+        "itemID": 0,
+        "locationID": 123456,
+        "mapID": 123456,
+        "mapName": "Oh - Asteroid Belt 4",
+        "memo": "Thing",
+        "note": "",
+        "typeID": 5,
+        "updated_at": "2015-12-18 21:10:48",
+        "x": 571196991137.98,
+        "y": 26236744140.097,
+        "z": -723589323955.36
     }
 ]
 ```
@@ -1525,6 +1564,43 @@ http get http://localhost:8000/api/v1/corporation/assets/123456 Accept:applicati
         "updated_at": "2015-11-24 16:31:54",
         "useBasePrice": 0,
         "volume": 1
+    }
+]
+```
+
+### Corporation Bookmarks
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/bookmarks/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations bookmarks.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/bookmarks/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "bookmarkID": 123456,
+        "corporationID": 123456,
+        "created": "2014-10-10 21:23:16",
+        "created_at": "2015-12-20 14:25:03",
+        "creatorID": 123456,
+        "folderID": 123456,
+        "folderName": "123",
+        "id": 330,
+        "itemID": 0,
+        "locationID": 30002923,
+        "mapID": 40185483,
+        "mapName": "Thing",
+        "memo": "A Memo",
+        "note": "",
+        "typeID": 5,
+        "updated_at": "2015-12-20 14:25:03",
+        "x": 26032436019.564,
+        "y": -2848725274.3562,
+        "z": 250866523571.45
     }
 ]
 ```
