@@ -104,7 +104,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 * **Corporation Information**
  1. [Assets](#corporation-assets)
- 2. [Bookmarks(#corporation-bookmarks)
+ 2. [Bookmarks](#corporation-bookmarks)
  3. [Contacts](#corporation-contacts)
  4. [Contracts](#corporation-contracts)
  5. [Divisions](#corporation-divisions)
