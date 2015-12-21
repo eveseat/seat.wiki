@@ -7,7 +7,7 @@ This is by far the most preferred method of getting support. If you want to join
 
 ## Slack
 [eve-seat](https://eve-seat.slack.com/) slack team.  
-Get invites here [http://seat-slack-invites.herokuapp.com/](http://seat-slack-invites.herokuapp.com/)
+Get invites here [https://eveseat-slack.herokuapp.com/](https://eveseat-slack.herokuapp.com/)
 
 ### EVE Online Forum Thread
 Track the conversation on the eveonline forums here:
