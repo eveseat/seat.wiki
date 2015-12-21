@@ -6,7 +6,8 @@ This is by far the most preferred method of getting support. If you want to join
 [![Visit our IRC channel](https://kiwiirc.com/buttons/irc.coldfront.net/eveseat.png)](https://kiwiirc.com/client/irc.coldfront.net/?nick=seatuser|?#eveseat)
 
 ## Slack
-[eve-seat](https://eve-seat.slack.com/) slack team.
+[eve-seat](https://eve-seat.slack.com/) slack team.  
+Get invites here [http://seat-slack-invites.herokuapp.com/](http://seat-slack-invites.herokuapp.com/)
 
 ### EVE Online Forum Thread
 Track the conversation on the eveonline forums here:
