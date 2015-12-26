@@ -9,7 +9,7 @@ php artisan seat:admin:diagnose
 ```
 
 ### log files
-Log files are a fantastic resource of info. Check out the laravel log for any `Exception` type errors, and add them to your bug report. The log file is located (relative to where you installed SeAT) at:
+Log files are a fantastic resource. Check out the laravel log for any `Exception` type errors, and add them to your bug report. The log file is located (relative to where you installed SeAT) at:
 
 ```text
 storage/logs/laravel.log
