@@ -2140,7 +2140,7 @@ http get http://localhost:8000/api/v1/corporation/starbases/123456 Accept:applic
         "updated_at": "2015-12-24 10:50:54",
         "useStandingsFrom": 12345
     }
-}
+]
 ```
 
 ### Corporation Wallet Divisions
