@@ -1,0 +1,18 @@
+![SeAT](http://i.imgur.com/aPPOxSK.png)
+# The SeAT TODO list!
+
+This list is supposed to give a very brief idea of *whats coming™*. It is the stuff that should be developed; should be improved; should be fixed etc. All items in this list is very high level and should be interpreted from a long term perspective.
+
+### the list
+- Table sorting, filtering etc.
+- Wallet Ledger with reporting capabilities.
+- Export to CSV / Excel ability for datasets
+- RBAC Wiki Documentation
+- RBAC roles additions for; all characters; all corporations
+- RBAC roles exclusions for; NOT `character_id`; NOT `corporation_id`
+- Integration: Teamspeak3
+- Integration: Mumble
+- Integration: Openfire
+- Integration: PHPBB
+- Integration: SMF
+- Character public views if key does not exist.
