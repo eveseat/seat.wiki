@@ -104,22 +104,23 @@ All methods below have the requests and responses sampled using [httpie](https:/
 
 * **Corporation Information**
  1. [Assets](#corporation-assets)
- 2. [Bookmarks](#corporation-bookmarks)
- 3. [Contacts](#corporation-contacts)
- 4. [Contracts](#corporation-contracts)
- 5. [Divisions](#corporation-divisions)
- 6. [Industry](#corporation-industry)
- 7. [Killmails](#corporation-killmails)
- 8. [Market Orders](#corporation-market-orders)
- 9. [Member Security](#corporation-member-security)
- 10. [Member Security Logs](#corporation-member-security-logs)
- 11. [Member Security Titles](#corporation-member-security-titles)
- 12. [Member Tracking](#corporation-member-tracking)
- 13. [Corporation Sheet](#corporation-sheet)
- 14. [Standings](#corporation-standings)
- 15. [Wallet Divisions](#corporation-wallet-divisions)
- 16. [Wallet Journal](#corporation-wallet-journal)
- 17. [Wallet Transactions](#corporation-wallet-transactions)
+ 2. [Assets by Location](#corporation-assets-by-location)
+ 3. [Bookmarks](#corporation-bookmarks)
+ 4. [Contacts](#corporation-contacts)
+ 5. [Contracts](#corporation-contracts)
+ 6. [Divisions](#corporation-divisions)
+ 7. [Industry](#corporation-industry)
+ 8. [Killmails](#corporation-killmails)
+ 9. [Market Orders](#corporation-market-orders)
+ 10. [Member Security](#corporation-member-security)
+ 11. [Member Security Logs](#corporation-member-security-logs)
+ 12. [Member Security Titles](#corporation-member-security-titles)
+ 13. [Member Tracking](#corporation-member-tracking)
+ 14. [Corporation Sheet](#corporation-sheet)
+ 15. [Standings](#corporation-standings)
+ 16. [Wallet Divisions](#corporation-wallet-divisions)
+ 17. [Wallet Journal](#corporation-wallet-journal)
+ 18. [Wallet Transactions](#corporation-wallet-transactions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1565,6 +1566,85 @@ http get http://localhost:8000/api/v1/corporation/assets/123456 Accept:applicati
         "useBasePrice": 0,
         "volume": 1
     }
+]
+```
+
+### Corporation Assets by Location
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/assets-by-location/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations assets list grouped by locationID. This endpoint only returns assets that are in space.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/assets-by-location/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    "123456": [
+        {
+            "basePrice": "200000000.0000",
+            "capacity": 70000,
+            "corporationID": 123456,
+            "created_at": "2015-12-24 10:51:58",
+            "description": "The Dread Guristas Control Tower is a special enhanced version of the Caldari control tower utilizing the latest in cutting edge design techniques.\r\n\r\nRacial Bonuses:\r\n25% bonus to Missile Battery Rate of Fire\r\n50% bonus to Missile Velocity\r\n-75% bonus to Electronic Warfare Battery Target Cycling Speed",
+            "flag": 0,
+            "groupID": 365,
+            "iconID": null,
+            "itemID": 123456,
+            "itemName": "Dread Guristas Control Tower Medium",
+            "locationID": 123456,
+            "mapID": 123456,
+            "mapName": "ABC",
+            "marketGroupID": 478,
+            "mass": 200000000,
+            "portionSize": 1,
+            "published": 1,
+            "quantity": 1,
+            "raceID": 1,
+            "rawQuantity": -1,
+            "singleton": 1,
+            "soundID": null,
+            "typeID": 27597,
+            "typeName": "Dread Guristas Control Tower Medium",
+            "updated_at": "2015-12-24 10:51:58",
+            "volume": 4000,
+            "x": -123456,
+            "y": 123456,
+            "z": -123456
+        },
+        {
+            "basePrice": "50000000.0000",
+            "capacity": 20000000,
+            "corporationID": 123456,
+            "created_at": "2015-12-24 10:51:58",
+            "description": "This structure contains equipment needed to compress various ore and ice materials for easy transportation across the universe.\r\n\r\nThis array does not have a particular restriction on security level and may be anchored in Empire sovereign space.",
+            "flag": 0,
+            "groupID": 1282,
+            "iconID": null,
+            "itemID": 123456,
+            "itemName": "Compression Array",
+            "locationID": 123456,
+            "mapID": 123456,
+            "mapName": "ABC",
+            "marketGroupID": 1921,
+            "mass": 50000000,
+            "portionSize": 1,
+            "published": 1,
+            "quantity": 1,
+            "raceID": null,
+            "rawQuantity": -1,
+            "singleton": 1,
+            "soundID": null,
+            "typeID": 12239,
+            "typeName": "Compression Array",
+            "updated_at": "2015-12-24 10:51:58",
+            "volume": 6000,
+            "x": -123456,
+            "y": 123456,
+            "z": -123456
+        }
 ]
 ```
 
