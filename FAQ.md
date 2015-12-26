@@ -10,5 +10,5 @@ A. Make sure you have at **least** PHP 5.5.14 installed.
 #### Q. When viewing certain pages, I get an error like: `'The Symfony\Component\Intl\NumberFormatter\NumberFormatter::__construct() method's argument $style value 0 behavior is not implemented. The available styles are: CURRENCY, DECIMAL..  Please install the "intl" extension for full localization capabilities.'`
 A. Ensure that you have the `php-intl` package installed.
 
-#### Q. Opps! It broke! How do I report it?
+#### Q. Oops! It broke! How do I report it?
 A. See [https://github.com/eveseat/seat/wiki/Reporting-Bugs](https://github.com/eveseat/seat/wiki/Reporting-Bugs)
