@@ -1581,7 +1581,7 @@ http get http://localhost:8000/api/v1/corporation/assets-by-location/123456 Acce
 ```
  * Sample Response:
 ```json
-[
+{
     "123456": [
         {
             "basePrice": "200000000.0000",
@@ -1645,7 +1645,7 @@ http get http://localhost:8000/api/v1/corporation/assets-by-location/123456 Acce
             "y": 123456,
             "z": -123456
         }
-]
+}
 ```
 
 ### Corporation Bookmarks
