@@ -1645,6 +1645,7 @@ http get http://localhost:8000/api/v1/corporation/assets-by-location/123456 Acce
             "y": 123456,
             "z": -123456
         }
+    ]
 }
 ```
 
