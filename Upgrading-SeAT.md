@@ -37,6 +37,12 @@ php artisan vendor:publish --force
 php artisan migrate
 ```
 
+* With the migrations done, run the schedule seeder to update any schedule changes with:
+
+```bash
+php artisan db:seed --class=Seat\\Services\\database\\seeds\\ScheduleSeeder
+```
+
 * Finally, we can simply bring our application back out of maintenance mode with:
 
 ```bash
