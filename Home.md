@@ -27,4 +27,4 @@ curl -O https://raw.githubusercontent.com/eveseat/scripts/master/install/ubuntu-
 ```
 
 ## want to help?
-See our Todo list! [[Todo List|Todo-List]]
+See the Todo list! [[Todo List|Todo-List]]
