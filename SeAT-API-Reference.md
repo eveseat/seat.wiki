@@ -57,6 +57,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  3. [Add an EVE API Key](#add-an-eve-api-key)
  4. [Edit an EVE API Key](#edit-an-eve-api-key)
  5. [Delete an EVE API Key](#delete-an-eve-api-key)
+ 6. [Transfer an EVE API Key](#transfer-an-eve-api-key)
 
 * **SeAT Users**
  1. [List All](#list-all-users)
@@ -216,6 +217,24 @@ http put http://localhost:8000/api/v1/key/1234 Accept:application/json X-Token:1
  * Sample Request: 
 ```bash
 http delete http://localhost:8000/api/v1/key/1234 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    "ok"
+]
+```
+
+### Transfer an EVE API Key
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/key/transfer/{key_id}/{user_id}`
+ * Parameters: 
+  1. *key_id* - The keyID to transfer
+  2. *user_id* - The SeAT User id to get key ownership
+ * Description: *Transfer ownership of an EVE API Key.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/key/transfer/123456/10 Accept:application/json X-Token:123456
 ```
  * Sample Response:
 ```json
