@@ -16,7 +16,7 @@ storage/logs/laravel.log
 ```
 
 ### screenshots and debug mode
-Screenshots may also help, so don't be shy to take some and attach them to your bug report! Screenshots may also help if you flip your installation into debug mode and capturing the error.
+Screenshots may also help, so don't be shy to take some and attach them to your bug report! If you flip your installation into debug mode then it may be possible to capture the error that is occurring via a screenshot.
 
 To flip to debug mode, open your applications `.env` file, and set `DEBUG=false` to `DEBUG=true`. See: [https://github.com/eveseat/seat/blob/master/.env.example#L2](https://github.com/eveseat/seat/blob/master/.env.example#L2)
 
