@@ -2,7 +2,7 @@
 So, the inevitable happened. Something broke! Its ok. The first thing to do is to relax, and prepare some info for a bug report.
 
 ### the more info, the better
-In order to be able to best understand the bug, we need as much info as possible about your environment. For that, you can run the following command (from your SeAT directory), and copy / paste the output as part of your bug report:
+In order to best understand the bug, we need as much info as possible about your environment. For that, you can run the following command (from your SeAT directory), and copy / paste the output as part of your bug report:
 
 ```bash
 php artisan seat:admin:diagnose
