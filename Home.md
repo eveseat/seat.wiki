@@ -25,3 +25,6 @@ curl -O https://raw.githubusercontent.com/eveseat/scripts/master/install/centos-
 ```bash
 curl -O https://raw.githubusercontent.com/eveseat/scripts/master/install/ubuntu-14-04-x.sh && bash ubuntu-14-04-x.sh
 ```
+
+## want to help?
+See our Todo list! [[Todo List|Todo-List]]
