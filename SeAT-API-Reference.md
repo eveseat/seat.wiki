@@ -118,9 +118,10 @@ All methods below have the requests and responses sampled using [httpie](https:/
  13. [Member Tracking](#corporation-member-tracking)
  14. [Corporation Sheet](#corporation-sheet)
  15. [Standings](#corporation-standings)
- 16. [Wallet Divisions](#corporation-wallet-divisions)
- 17. [Wallet Journal](#corporation-wallet-journal)
- 18. [Wallet Transactions](#corporation-wallet-transactions)
+ 16. [Starbases](#corporation-starbases)
+ 17. [Wallet Divisions](#corporation-wallet-divisions)
+ 18. [Wallet Journal](#corporation-wallet-journal)
+ 19. [Wallet Transactions](#corporation-wallet-transactions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -2095,6 +2096,51 @@ http get http://localhost:8000/api/v1/corporation/standings/123456 Accept:applic
         "updated_at": "2015-11-25 14:27:33"
     }
 ]
+```
+
+### Corporation Starbases
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/starbases/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations starbases.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/starbases/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "allowAllianceMembers": 1,
+        "allowCorporationMembers": 1,
+        "baseFuelUsage": 40,
+        "baseStrontUsage": 400,
+        "fuelBaySize": 140000,
+        "fuelBlocks": 4370,
+        "inSovSystem": 1,
+        "itemID": 123456,
+        "mapName": "ABC",
+        "mapSecurity": -0.640046,
+        "moonID": 123456,
+        "moonName": "ABC",
+        "onAggression": 0,
+        "onCorporationWar": 1,
+        "onlineTimeStamp": "2015-12-20 21:47:33",
+        "siloCapacityBonus": null,
+        "solarSystemName": "ABC",
+        "starbaseCharter": 0,
+        "starbaseName": "Caldari Control Tower",
+        "starbaseTypeID": 16213,
+        "starbaseTypeName": "Caldari Control Tower",
+        "state": 4,
+        "stateTimeStamp": "2015-12-24 10:47:37",
+        "strontBaySize": 50000,
+        "strontium": 0,
+        "updated_at": "2015-12-24 10:50:54",
+        "useStandingsFrom": 12345
+    }
+}
 ```
 
 ### Corporation Wallet Divisions
