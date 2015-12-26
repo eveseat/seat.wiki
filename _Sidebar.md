@@ -1,8 +1,7 @@
-## Contact
+## Useful Links
 * [[Contact Information|Contact-Information]]
-
-## FAQ
 * [[FAQ|FAQ]]
+* [[Reporting Bugs|Reporting-Bugs]]
 
 ## Setup Guides
 * [[Generic Quick Installation|Quick-Installation]]
