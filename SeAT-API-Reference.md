@@ -2119,9 +2119,10 @@ http get http://localhost:8000/api/v1/corporation/standings/123456 Accept:applic
 
 ### Corporation Starbases
  * HTTP Verb: **GET**
- * Endpoint: `/api/v1/corporation/starbases/{corporation_id}`
+ * Endpoint: `/api/v1/corporation/starbases/{corporation_id}/{starbase_id?}`
  * Parameters: 
   1. *corporation_id* - The corporationID for the query
+  2. *starbase_id* - An **optional** starbaseID to get details for
  * Description: *Get a corporations starbases.*
  * Sample Request: 
 ```bash
