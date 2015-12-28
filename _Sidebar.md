@@ -19,6 +19,7 @@
 * [[Eveapi|Eveapi-Changelogs]]
 * [[Notifications|Notifications-Changelogs]]
 * [[Services|Services-Changelogs]]
+* [[Web|Web-Changelogs]]
 
 ## Package Configurations
 * [[Configuration Overview|Configuration-Overview]]
