@@ -109,20 +109,21 @@ All methods below have the requests and responses sampled using [httpie](https:/
  3. [Bookmarks](#corporation-bookmarks)
  4. [Contacts](#corporation-contacts)
  5. [Contracts](#corporation-contracts)
- 6. [Divisions](#corporation-divisions)
- 7. [Industry](#corporation-industry)
- 8. [Killmails](#corporation-killmails)
- 9. [Market Orders](#corporation-market-orders)
- 10. [Member Security](#corporation-member-security)
- 11. [Member Security Logs](#corporation-member-security-logs)
- 12. [Member Security Titles](#corporation-member-security-titles)
- 13. [Member Tracking](#corporation-member-tracking)
- 14. [Sheet](#corporation-sheet)
- 15. [Standings](#corporation-standings)
- 16. [Starbases](#corporation-starbases)
- 17. [Wallet Divisions](#corporation-wallet-divisions)
- 18. [Wallet Journal](#corporation-wallet-journal)
- 19. [Wallet Transactions](#corporation-wallet-transactions)
+ 6. [Customs Offices](#corporation-customs-offices)
+ 7. [Divisions](#corporation-divisions)
+ 8. [Industry](#corporation-industry)
+ 9. [Killmails](#corporation-killmails)
+ 10. [Market Orders](#corporation-market-orders)
+ 11. [Member Security](#corporation-member-security)
+ 12. [Member Security Logs](#corporation-member-security-logs)
+ 13. [Member Security Titles](#corporation-member-security-titles)
+ 14. [Member Tracking](#corporation-member-tracking)
+ 15. [Sheet](#corporation-sheet)
+ 16. [Standings](#corporation-standings)
+ 17. [Starbases](#corporation-starbases)
+ 18. [Wallet Divisions](#corporation-wallet-divisions)
+ 19. [Wallet Journal](#corporation-wallet-journal)
+ 20. [Wallet Transactions](#corporation-wallet-transactions)
 
 ### List all EVE API Keys
  * HTTP Verb: **GET**
@@ -1777,26 +1778,86 @@ http get http://localhost:8000/api/v1/corporation/contracts/123456 Accept:applic
 ]
 ```
 
-### Corporation Divisions
+### Corporation Contracts
  * HTTP Verb: **GET**
- * Endpoint: `/api/v1/corporation/divisions/{corporation_id}`
+ * Endpoint: `/api/v1/corporation/contracts/{corporation_id}`
  * Parameters: 
   1. *corporation_id* - The corporationID for the query
  * Description: *Get a corporations contracts list.*
  * Sample Request: 
 ```bash
-http get http://localhost:8000/api/v1/corporation/divisions/123456 Accept:application/json X-Token:123456
+http get http://localhost:8000/api/v1/corporation/contracts/123456 Accept:application/json X-Token:123456
 ```
  * Sample Response:
 ```json
 [
     {
-        "accountKey": 1006,
+        "acceptorID": 123456,
+        "assigneeID": 123456,
+        "availability": "Private",
+        "buyout": "0.00",
+        "collateral": "0.00",
+        "contractID": 98168646,
         "corporationID": 123456,
-        "created_at": "2015-11-21 14:19:14",
-        "description": "Division 7",
-        "id": 7,
-        "updated_at": "2015-11-21 14:19:14"
+        "created_at": "2015-11-21 14:19:05",
+        "dateAccepted": "2015-10-28 22:57:33",
+        "dateCompleted": "2015-10-28 22:57:33",
+        "dateExpired": "2015-11-05 12:19:58",
+        "dateIssued": "2015-10-22 12:19:58",
+        "endStationID": 61000393,
+        "endlocation": "UMI-KK VII - 2Dont relist in my Fing station",
+        "forCorp": 0,
+        "issuerCorpID": 123456,
+        "issuerID": 123456,
+        "numDays": 0,
+        "price": "315000000.00",
+        "reward": "0.00",
+        "startStationID": 61000393,
+        "startlocation": "UMI-KK VII - 2Dont relist in my Fing station",
+        "status": "Completed",
+        "title": "heavy missile cerb",
+        "type": "ItemExchange",
+        "updated_at": "2015-11-21 14:19:05",
+        "volume": 92000
+    }
+]
+```
+
+### Corporation Customs Offices
+ * HTTP Verb: **GET**
+ * Endpoint: `/api/v1/corporation/pocos/{corporation_id}`
+ * Parameters: 
+  1. *corporation_id* - The corporationID for the query
+ * Description: *Get a corporations customs offices.*
+ * Sample Request: 
+```bash
+http get http://localhost:8000/api/v1/corporation/pocos/123456 Accept:application/json X-Token:123456
+```
+ * Sample Response:
+```json
+[
+    {
+        "allowAlliance": 0,
+        "allowStandings": 0,
+        "corporationID": 123456,
+        "created_at": "2015-12-28 06:55:25",
+        "id": 15,
+        "itemID": 123456,
+        "planetName": "Customs Office (ABC IV)",
+        "planetTypeID": 2017,
+        "planetTypeName": "Planet (Storm)",
+        "reinforceHour": 0,
+        "solarSystemID": 123456,
+        "solarSystemName": "ABC",
+        "standingLevel": -10,
+        "taxRateAlliance": 0.04,
+        "taxRateCorp": 0,
+        "taxRateStandingBad": 0.5,
+        "taxRateStandingGood": 0.06,
+        "taxRateStandingHigh": 0.05,
+        "taxRateStandingHorrible": 1,
+        "taxRateStandingNeutral": 0.1,
+        "updated_at": "2015-12-28 06:55:25"
     }
 ]
 ```
@@ -2050,7 +2111,7 @@ http get http://localhost:8000/api/v1/corporation/member-tracking/123456 Accept:
 ]
 ```
 
-### Sheet
+### Corporation Sheet
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/corporation/sheet/{corporation_id}`
  * Parameters: 
