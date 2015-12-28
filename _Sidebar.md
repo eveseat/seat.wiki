@@ -14,9 +14,10 @@
 * [[Setup using Mailgun|Mailgun-Email-Setup]]
 
 ## Change Logs
-* [[Api Changelogs|Api-Changelogs]]
-* [[Console Changelogs|Console-Changelogs]]
-* [[Eveapi Changelogs|Eveapi-Changelogs]]
+* [[Api|Api-Changelogs]]
+* [[Console|Console-Changelogs]]
+* [[Eveapi|Eveapi-Changelogs]]
+* [[Notifications|Notifications-Changelogs]]
 
 ## Package Configurations
 * [[Configuration Overview|Configuration-Overview]]
