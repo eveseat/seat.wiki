@@ -13,6 +13,9 @@
 #### Email
 * [[Setup using Mailgun|Mailgun-Email-Setup]]
 
+## Change Logs
+* [[Api Changelogs|Api-Changelogs]]
+
 ## Package Configurations
 * [[Configuration Overview|Configuration-Overview]]
 * [[Api Configuration|Api-Configuration]]
