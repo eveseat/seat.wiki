@@ -18,6 +18,7 @@
 * [[Console|Console-Changelogs]]
 * [[Eveapi|Eveapi-Changelogs]]
 * [[Notifications|Notifications-Changelogs]]
+* [[Services|Services-Changelogs]]
 
 ## Package Configurations
 * [[Configuration Overview|Configuration-Overview]]
