@@ -16,6 +16,7 @@
 ## Change Logs
 * [[Api Changelogs|Api-Changelogs]]
 * [[Console Changelogs|Console-Changelogs]]
+* [[Eveapi Changelogs|Eveapi-Changelogs]]
 
 ## Package Configurations
 * [[Configuration Overview|Configuration-Overview]]
