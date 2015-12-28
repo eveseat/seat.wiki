@@ -117,7 +117,7 @@ All methods below have the requests and responses sampled using [httpie](https:/
  11. [Member Security Logs](#corporation-member-security-logs)
  12. [Member Security Titles](#corporation-member-security-titles)
  13. [Member Tracking](#corporation-member-tracking)
- 14. [Corporation Sheet](#corporation-sheet)
+ 14. [Sheet](#corporation-sheet)
  15. [Standings](#corporation-standings)
  16. [Starbases](#corporation-starbases)
  17. [Wallet Divisions](#corporation-wallet-divisions)
@@ -2050,7 +2050,7 @@ http get http://localhost:8000/api/v1/corporation/member-tracking/123456 Accept:
 ]
 ```
 
-### Corporation Sheet
+### Sheet
  * HTTP Verb: **GET**
  * Endpoint: `/api/v1/corporation/sheet/{corporation_id}`
  * Parameters: 
