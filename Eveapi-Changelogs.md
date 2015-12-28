@@ -1,6 +1,17 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # eveapi change logs
 
+### 1.0.7
+```
+f816c1d (tag: 1.0.7) Version Bump
+dd72510 Default to an Unknown system
+1e41a94 Default to the solarsystemid instead of null
+da049c7 Fix eveseat/seat#8 by checking if the body exists before insert
+ff48a73 Add the CustomsOfficeLocations API updater
+601eb36 Specify phealng version with a ~
+a08e970 Remove specific minor version.
+a93f674 Bump minimum PHP version
+```
 ### 1.0.6
 ```
 74dcedb (tag: 1.0.6) Version Bump
