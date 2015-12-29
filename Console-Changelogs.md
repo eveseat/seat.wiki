@@ -1,6 +1,11 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # console change logs
 
+### 1.0.9
+```
+68e5638 (tag: 1.0.9) Version Bump
+8b3aef9 Use `class` notation
+```
 ### 1.0.8
 ```
 6a6d779 (tag: 1.0.8) Version Bump
