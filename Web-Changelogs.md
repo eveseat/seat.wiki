@@ -1,6 +1,12 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # web change logs
 
+### 1.0.17
+```
+ec9d5c8 (tag: 1.0.17) Version Bump
+aaaac36 Fix eveseat/seat#29
+6de7e1e Add Datatables for tables.
+```
 ### 1.0.16
 ```
 075784c (tag: 1.0.16) Version Bump
