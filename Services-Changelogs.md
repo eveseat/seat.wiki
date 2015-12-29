@@ -1,6 +1,11 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # services change logs
 
+### 1.0.13
+```
+e33ed92 (tag: 1.0.13) Version Bump
+582d719 Fix eveseat/seat#28
+```
 ### 1.0.12
 ```
 c3d9aaf (tag: 1.0.12) Version Bump
