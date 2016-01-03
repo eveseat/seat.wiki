@@ -1,6 +1,14 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # web change logs
 
+### 1.0.18
+```
+69239bf (tag: 1.0.18) Version Bump
+33470ce Allow packages to hook into corporation menus
+24c9f1d Only attempt to read package menus if they are defined
+3b7ecad Allow packages to hook into character menus
+bac4a6e Add Datatables to starbase summary
+```
 ### 1.0.17
 ```
 ec9d5c8 (tag: 1.0.17) Version Bump
