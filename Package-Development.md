@@ -14,6 +14,7 @@ This guide was written while writing the API package for SeAT [here](https://git
 8. [Views - Sidebar Menu](#views---sidebar-menu)
 9. [Views - Character Menu](#views---character-submenus)
 10. [Views - Corporation Menu](#views---corporation-submenus)
+11. [Views - Bootstrapping Menu Items](#views---bootstrapping-menu-items)
 11. [Database](#database)
 
 ## background notes
@@ -187,6 +188,16 @@ return [
     ]
 ];
 ```
+
+## views - bootstrapping menu items
+In the above items, we refer to the files needing to be *bootstrapped* via the service provider. All this really means is that we have to tell the Laravel application where to find configuration information for a namespace. So, if we wanted to add a sidebar item, we would add the following line to the `register()` method of the service provider:
+
+```php
+// Include this packages menu items
+$this->mergeConfigFrom(__DIR__ . '/Config/package.sidebar.php', 'package.sidebar');
+```
+
+The first argument is the file with the sidebar definitions, the second is the namespace.
 
 ## database
 For our API package, we have a database requirement. We need to store api tokens and the ip address that is allowed to use them. We are also going to store an access log (based on the config setting). We create migrations and models just like you would for a base Laravel 5.1 application. The only thing to remember is that your migrations for your package must be published (and specified in your service provider).
