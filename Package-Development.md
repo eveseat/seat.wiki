@@ -3,6 +3,19 @@
 So, you want to write a SeAT package? Hopefully this guide helps you along the way!  
 This guide was written while writing the API package for SeAT [here](https://github.com/eveseat/api). I figured it would be best to try and capture the process as I am going through it to help in case I miss any important details.
 
+## toc
+1. [Getting Started](#getting-started)
+2. [Service Provider](#service-provider)
+3. [Package Structure](#package-structure)
+4. [Routes and Controllers](#routes-and-controllers)
+5. [Routes - Access Control](#routes---access-control)
+6. [Middleware](#middleware)
+7. [Views](#views)
+8. [Views - Sidebar Menu](#views---sidebar-menu)
+9. [Views - Character Menu](#views---character-submenus)
+10. [Views - Corporation Menu](#views---corporation-submenus)
+11. [Database](#database)
+
 ## background notes
 I think its important to keep in mind a few things about how SeAT is put together. The most important being a brief description of what each core package offers, and how you can integrate with them. For a breakdown on what the core packages provide, please refer the to breakdown [here](Core-Package-Breakdown).
 
