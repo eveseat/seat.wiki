@@ -144,7 +144,7 @@ return [
 The format is generally an array, whereby the first key is the name of your package (`api` in this case). Thereafter you can specify the main entry, and any sub entries you want to add. The `route` key should refer to the named route. The sidebar loader will resolve the route itself for you. If you have any permissions requirements for your package, the `permission` key can be used together with a required SeAT permission to render the view.
 
 ## views - character submenus
-Integrating with the character sub menus is also really easy. Just like the sidebar, all you have to do is create a config file, bootstrap it in the service provider and viola. The config file should be named `package.character.menu` in your service provider. A sample config file can be seen below:
+Integrating with the character sub menus is also really easy. Just like the sidebar, all you have to do is create a config file, bootstrap it in the service provider and viola. The namespace should be named `package.character.menu` in your service provider. A sample config file can be seen below:
 
 ```php
 // file: package.character.menu.php
@@ -155,6 +155,22 @@ return [
         'permission'     => 'character.research',
         'highlight_view' => 'research',
         'route'          => 'character.view.research'
+    ]
+];
+```
+
+## views - corporation submenus
+Integrating with the corporation sub menus is also really easy. Just like the sidebar and character menus, all you have to do is create a config file, bootstrap it in the service provider and viola. The namespace should be named `package.corporation.menu` in your service provider. A sample config file can be seen below:
+
+```php
+// file: package.corporation.menu.php
+
+return [
+    [
+        'name'           => 'Research',
+        'permission'     => 'corporation.research',
+        'highlight_view' => 'research',
+        'route'          => 'corporation.view.research'
     ]
 ];
 ```
