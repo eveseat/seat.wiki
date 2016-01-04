@@ -2,6 +2,7 @@
 * [[Contact Information|Contact-Information]]
 * [[FAQ|FAQ]]
 * [[Reporting Bugs|Reporting-Bugs]]
+* [[Community Packages|Community-Packages]]
 
 ## Setup Guides
 * [[Generic Quick Installation|Quick-Installation]]
