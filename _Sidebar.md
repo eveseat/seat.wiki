@@ -1,3 +1,4 @@
+# Menu
 * [[Contact Information|Contact-Information]]
 * [[FAQ|FAQ]]
 * [[Reporting Bugs|Reporting-Bugs]]
