@@ -10,7 +10,7 @@ Packages will normally come in the form of a composer package that you need to i
 composer require <package vendor>/<package-name>
 ```
 
-- Bootstrap the packages service provider [here](https://github.com/eveseat/seat/blob/master/config/app.php#L157).
+- Bootstrap the packages service provider [here](https://github.com/eveseat/seat/blob/master/config/app.php#L164).
 
 Installing packages like this will ensure that none of the core SeAT packages are affected and you should be free to upgrade SeAT core at anytime.
 
