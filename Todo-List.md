@@ -24,3 +24,4 @@ Many features are requested via the github issues page. This list is a collectio
 
 ### the wishlist
 - Recruitment Page [ref](https://github.com/eveseat/seat/issues/30)
+- SRP [ref](https://github.com/eveseat/seat/issues/31)
