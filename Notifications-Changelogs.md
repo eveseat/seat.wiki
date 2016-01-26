@@ -1,6 +1,12 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # notifications change logs
 
+### 1.0.4
+```
+c115945 (tag: 1.0.4) Version Bump
+7b0cd6f Update copyright
+23e89b1 Code style fix
+```
 ### 1.0.3
 ```
 d47b267 (tag: 1.0.3) Version Bump
