@@ -1,6 +1,12 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # eveapi change logs
 
+### 1.0.9
+```
+ab271fa (tag: 1.0.9) Version Bump
+c285f7d Update copyright
+e741457 Code style fixes
+```
 ### 1.0.8
 ```
 eac8500 (tag: 1.0.8) Version Bump
