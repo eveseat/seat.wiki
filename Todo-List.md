@@ -18,6 +18,7 @@ This list is supposed to give a very brief idea of *whats coming™*. It is the 
 - Character public views if key does not exist.
 - Read package schedules from a config file and seed them using the `ScheduleSeeder`
 - Add People groups to track mains and alts
+- Implement the Search functionality
 
 # wishlist
 Many features are requested via the github issues page. This list is a collection of those feature requests. They are 'wishlist' items as the feeling is they need to be solved via a SeAT package
