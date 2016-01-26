@@ -27,3 +27,4 @@ Many features are requested via the github issues page. This list is a collectio
 - SRP [ref](https://github.com/eveseat/seat/issues/31)
 - NodeBB Integration [ref](https://github.com/eveseat/seat/issues/32)
 - Starbase Siphon Detection [ref](https://github.com/eveseat/seat/issues/47)
+- Starbase Timer Board [ref](https://github.com/eveseat/seat/issues/53)
