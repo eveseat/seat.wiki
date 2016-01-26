@@ -26,3 +26,4 @@ Many features are requested via the github issues page. This list is a collectio
 - Recruitment Page [ref](https://github.com/eveseat/seat/issues/30)
 - SRP [ref](https://github.com/eveseat/seat/issues/31)
 - NodeBB Integration [ref](https://github.com/eveseat/seat/issues/32)
+- Starbase Siphon Detection [ref](https://github.com/eveseat/seat/issues/47)
