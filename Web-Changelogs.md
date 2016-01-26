@@ -1,6 +1,12 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # web change logs
 
+### 1.0.20
+```
+e2056a1 (tag: 1.0.20) Version Bump
+92986b7 Remove pcntl requirement
+ad5f515 Merge pull request #21 from warlof/french
+```
 ### 1.0.19
 ```
 f212c78 (tag: 1.0.19) Version Bump
