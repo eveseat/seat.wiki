@@ -1,6 +1,13 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # api change logs
 
+### 1.0.9
+```
+22f8b34 (tag: 1.0.9) Version Bump
+f6bfc7e Update copyright
+7f24bf8 Code style fixes
+```
+
 ### 1.0.8
 ```
 2409d0c (tag: 1.0.8) Version Bump
