@@ -1,5 +1,6 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # web change logs
+Generated with: `git log --oneline --decorate`
 
 ### 1.0.20
 ```
