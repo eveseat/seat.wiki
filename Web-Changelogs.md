@@ -1,6 +1,29 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
 # web change logs
 
+### 1.0.19
+```
+f212c78 (tag: 1.0.19) Version Bump
+d5376f9 Update Copyright
+39c8243 Subclass the bouncers
+afb0be5 Add a People Groups feature
+17c4f3e Set queue status update time via configuration
+5d30ff0 Fix eveseat/seat#48 by adding data-order attributes
+530c268 Add a check for loaded modules and php version
+c84baaa Merge pull request #18 from warlof/ticket38
+e4e1fd0 Merge pull request #20 from warlof/ticket43
+94e470d (origin/pr/18) Fix wishlist #38 eveseat/seat#38
+21a3bb3 (origin/pr/20) Fix issue eveseat/seat issues#43 - Update calc formula - Adding ceil in order to get round item unit (ccp like)
+274409b Use league/csv to parse CSV's instead of the homebrew
+741755d Remove unnecessary re-fetch of model data
+b7ff1a2 Fix eveseat/seat#39 by changing ownership of an existing key.
+8fcc13e Remove footer. Datatables will count the keys
+b357826 Code formatting fixes
+d5f58de Merge pull request #19 from Cynabal/master
+7a78e2f Merge pull request #17 from warlof/french
+9d2ab0f (origin/pr/19) Update seat.php
+86da25f (origin/pr/17) New translation according to v1.0.18
+```
 ### 1.0.18
 ```
 69239bf (tag: 1.0.18) Version Bump
