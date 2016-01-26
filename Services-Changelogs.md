@@ -3,7 +3,7 @@
 
 ### 1.0.14
 ```
-e4d521b (tag: 1.0.14, origin/master) Version Bump
+e4d521b (tag: 1.0.14) Version Bump
 96c9fb5 Update copyright
 c9cd51c Ensure that people.view role is enforced
 2f1e9e3 Add methods for People groups
