@@ -2,6 +2,11 @@
 # eveapi change logs
 Generated with: `git log --oneline --decorate`
 
+### 1.0.10
+```
+3a5c6cf (tag: 1.0.10) Version Bump
+6995d17 Fix eveseat/seat#52 by searching by refTypeID to update
+```
 ### 1.0.9
 ```
 ab271fa (tag: 1.0.9) Version Bump
