@@ -2,6 +2,18 @@
 # web change logs
 Generated with: `git log --oneline --decorate`
 
+### 1.0.22
+```
+cc8019a (tag: 1.0.22) Version Bump
+0f02f88 Fix eveseat/seat#59 by adding a unique validation constraint
+c69fa2f Add button to easily re-enable keys
+```
+### 1.0.21
+```
+70783d8 (tag: 1.0.21) Version Bump
+c9188b7 Fix eveseat/seat#60 by using `firstOrNew` instead of create
+98b9679 Fix eveseat/seat#51 by always showing the pagination
+```
 ### 1.0.20
 ```
 e2056a1 (tag: 1.0.20) Version Bump
