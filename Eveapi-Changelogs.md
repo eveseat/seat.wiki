@@ -2,6 +2,11 @@
 # eveapi change logs
 Generated with: `git log --oneline --decorate`
 
+### 1.0.11
+```
+ab985bd (tag: 1.0.11) Version Bump
+d4d4f50 Dont disable on HTTP 403. Too many false positives.
+```
 ### 1.0.10
 ```
 3a5c6cf (tag: 1.0.10) Version Bump
