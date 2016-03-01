@@ -2,6 +2,13 @@
 # eveapi change logs
 Generated with: `git log --oneline --decorate`
 
+### 1.0.12
+```
+56c8444 (tag: 1.0.12) Version Bump
+00d8697 Catch the PhealException to handle XML parsing issues
+ab00f40 Temporarily fix eveseat/seat#71 by catching the PhealException
+20f00e9 Mark jobs as done in the case of errors.
+```
 ### 1.0.11
 ```
 ab985bd (tag: 1.0.11) Version Bump
