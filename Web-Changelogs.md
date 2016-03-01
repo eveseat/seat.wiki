@@ -2,6 +2,12 @@
 # web change logs
 Generated with: `git log --oneline --decorate`
 
+### 1.0.23
+```
+954c178 (tag: 1.0.23) Version Bump
+498b868 Fix eveseat/seat#70 by ignoring the current users email in the constraint
+8422602 Fix eveseat/seat#57 by adding missing language strings
+```
 ### 1.0.22
 ```
 cc8019a (tag: 1.0.22) Version Bump
