@@ -1,3 +1,3 @@
 ![SeAT](http://i.imgur.com/aPPOxSK.png)
-# Documentation has moved to [http://seat-docs.rtfd.org/](http://seat-docs.rtfd.org/)!  
+# Documentation has moved to [https://eveseat.github.io/docs/](https://eveseat.github.io/docs/)!  
 Update your links!
